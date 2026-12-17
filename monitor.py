@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 import config
+from variants import CLASSIFIERS
 from kp_filters import find_stop_matches, normalize_text, parse_kp_price, to_eur
 
 BASE = "https://www.kupujemprodajem.com"
@@ -100,6 +101,7 @@ def parse_ads(html: str) -> list[dict]:
             "id": ad_id,
             "title": str(_first(a, "name", "title", "adName")),
             "description": str(_first(a, "descriptionSnippetDecoded", "description", "text") or ""),
+            "condition": str(_first(a, "conditionId", "condition") or ""),
             "price_eur": round(to_eur(amount, cur, config.RSD_PER_EUR), 2),
             "price_text": f"{amount:,.0f} {cur}".replace(",", "."),
             "url": url,
@@ -109,19 +111,28 @@ def parse_ads(html: str) -> list[dict]:
 
 # ---------- оценка ----------
 
-def clean_ads(ads: list[dict], s: dict) -> list[dict]:
-    inc, exc = re.compile(s["include"]), re.compile(s["exclude"])
-    result = []
-    for a in ads:
-        t = normalize_text(a["title"])
-        if not inc.search(t) or exc.search(t):
-            continue
-        if not (s["min_eur"] <= a["price_eur"] <= s["max_eur"]):
-            continue
-        if find_stop_matches(f"{a['title']} {a['description']}"):
-            continue
-        result.append(a)
-    return result
+_ACCESSORY = re.compile(config.ACCESSORY)
+
+
+def classify(ad: dict, fam: dict) -> str | None:
+    """Точная модель товара или None, если это не товар / модель неясна."""
+    t = normalize_text(ad["title"])
+    if not fam.get("accessory_ok") and _ACCESSORY.search(t):
+        return None
+    if fam.get("exclude") and re.search(fam["exclude"], t):
+        return None
+    if find_stop_matches(f"{ad['title']} {ad['description']}"):
+        return None
+    if ad.get("condition") not in (None, "", "new", "as-new", "used"):  # «oštećeno» и т.п.
+        return None
+    key = CLASSIFIERS[fam["kind"]](t)
+    if not key:
+        return None
+    # Новые (запечатанные) и б/у сравниваем отдельно: у них разные цены
+    is_new = ad.get("condition") == "new" or (
+        re.search(r"\bvakum\w*|\bneotpakovan\w*|\bzapakovan\w*|\bnov[oa]?\b", t)
+        and not re.search(r"\bkao\s+nov|\bskoro\s+nov|\bpolovn", t))
+    return f"{key} · новый" if is_new else key
 
 
 _BH = re.compile(r"(?:\b(?:bh|bat\w*|kapacitet\w*|health)\D{0,25}(\d{2,3})(?!\d)\s*(?:%|posto|procen\w*)?"
@@ -137,15 +148,27 @@ def battery_health(text: str) -> int | None:
     return v if 50 <= v <= 100 else None
 
 
-def evaluate(ad: dict, median: float) -> dict | None:
+def robust_median(prices: list[float]) -> float | None:
+    """Медиана без мусора: отбрасываем цены ниже 45% от верхнего квартиля
+    (запчасти, подделки, «цена 1 €»), которые иначе тянут медиану вниз."""
+    if len(prices) < config.MIN_SAMPLE:
+        return None
+    q3 = statistics.quantiles(prices, n=4)[2]
+    kept = [p for p in prices if p >= q3 * 0.45]
+    return statistics.median(kept) if len(kept) >= config.MIN_SAMPLE else None
+
+
+def evaluate(ad: dict, median: float, fam: dict) -> dict | None:
     buy = ad["price_eur"]
+    if buy < median * fam.get("min_ratio", 0.5):  # слишком дёшево: запчасть, подделка или обман
+        return None
     discount = (1 - buy / median) * 100
     sell = median * config.MARKET_HAIRCUT
     profit = sell * (1 - config.SELL_FEE_PCT) - config.SHIPPING_EUR - buy - buy * config.RISK_BUFFER_PCT
-    bh = battery_health(f"{ad['title']} {ad['description']}")
+    bh = battery_health(f"{ad['title']} {ad['description']}") if fam.get("battery") else None
     if bh is not None and bh < config.BATTERY_MIN_PCT:
         profit -= config.BATTERY_REPLACE_EUR  # под перепродажу батарею придётся менять
-    if discount >= config.MIN_DISCOUNT_PCT and profit >= config.MIN_PROFIT_EUR:
+    if discount >= fam["min_discount"] and profit >= fam["min_profit"]:
         return {"discount": discount, "profit": profit, "sell": sell, "bh": bh}
     return None
 
@@ -196,61 +219,94 @@ def esc(s: str) -> str:
 
 # ---------- main ----------
 
+def load_state() -> dict:
+    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    if "seen" not in state:  # старый формат: {название поиска: [id]}
+        state = {"seen": {}, "prices": {}}
+    return state
+
+
+def fetch_family(fam: dict) -> list[dict]:
+    ads, ids = [], set()
+    for query, (cat, grp), pages in fam["queries"]:
+        for page in range(1, pages + 1):
+            try:
+                page_ads = parse_ads(http_get(search_url(query, page, cat, grp)))
+            except Exception as e:  # сайт недоступен — идём дальше
+                print(f"[{fam['name']}] '{query}' стр.{page}: ошибка {e}", file=sys.stderr)
+                break
+            time.sleep(config.REQUEST_PAUSE)
+            new = [a for a in page_ads if a["id"] not in ids]
+            ids.update(a["id"] for a in new)
+            ads += new
+            if len(page_ads) < 30:  # последняя страница
+                break
+    return ads
+
+
 def main() -> int:
     if not os.environ.get("DRY_RUN") and not (os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
         print("Нет секретов TELEGRAM_TOKEN / TELEGRAM_CHAT_ID. Добавьте их в "
               "Settings → Secrets and variables → Actions. Для локальной проверки: DRY_RUN=1.",
               file=sys.stderr)
         return 1
-    state =json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
-    first_run = not state
-    total_found = 0
 
-    for s in config.SEARCHES:
-        try:
-            ads = []
-            for page in range(1, s.get("pages", 2) + 1):
-                ads += parse_ads(http_get(search_url(s["query"], page)))
-                time.sleep(3)
-        except Exception as e:  # сайт недоступен — пропускаем этот поиск
-            print(f"[{s['name']}] ошибка загрузки: {e}", file=sys.stderr)
-            continue
+    state = load_state()
+    seen_all, prices = state["seen"], state["prices"]
+    total_found, new_families, alerts = 0, [], 0
 
-        clean = clean_ads(ads, s)
+    for fam in config.FAMILIES:
+        ads = fetch_family(fam)
         total_found += len(ads)
-        seen = set(state.get(s["name"], []))
-        print(f"[{s['name']}] объявлений: {len(ads)}, чистых: {len(clean)}")
+        first_time = fam["name"] not in seen_all
+        seen = set(seen_all.get(fam["name"], []))
 
-        if len(clean) >= config.MIN_SAMPLE:
-            median = statistics.median(a["price_eur"] for a in clean)
-            for ad in clean:
-                if ad["id"] in seen or first_run:
-                    continue
-                ev = evaluate(ad, median)
-                if ev:
-                    tg_send(
-                        f"🔥 <b>{esc(s['name'])}</b>\n"
-                        f"{esc(ad['title'])}\n\n"
-                        f"Цена: <b>{esc(ad['price_text'])}</b> (~{ad['price_eur']:.0f} €)\n"
-                        f"Батарея: {str(ev['bh']) + '%' if ev['bh'] else 'не указана'}\n"
-                        f"Медиана рынка: {median:.0f} € · ниже на {ev['discount']:.0f}%\n"
-                        f"Продать реально: ~{ev['sell']:.0f} € · прибыль ~{ev['profit']:.0f} €\n"
-                        f"Выборка: {len(clean)} объявл.\n{esc(ad['url'])}"
-                    )
+        classified = [(a, classify(a, fam)) for a in ads]
+        classified = [(a, k) for a, k in classified if k]
+        # Пополняем историю цен по каждой модели
+        for a, key in classified:
+            hist = prices.setdefault(key, {})
+            hist[a["id"]] = a["price_eur"]
+            if len(hist) > config.HISTORY_PER_MODEL:
+                for old in sorted(hist, key=int)[:-config.HISTORY_PER_MODEL]:
+                    del hist[old]
+        print(f"[{fam['name']}] объявлений: {len(ads)}, с понятной моделью: {len(classified)}")
+
+        if first_time:
+            new_families.append(fam["name"])
         else:
-            print(f"[{s['name']}] мало данных для медианы, уведомления не шлём")
+            for a, key in classified:
+                if a["id"] in seen:
+                    continue
+                others = [p for i, p in prices[key].items() if i != a["id"]]
+                if len(others) < config.MIN_SAMPLE:
+                    continue
+                median = robust_median(others)
+                if median is None:
+                    continue
+                ev = evaluate(a, median, fam)
+                if not ev:
+                    continue
+                alerts += 1
+                bh_line = f"Батарея: {ev['bh']}%\n" if ev["bh"] else ""
+                tg_send(
+                    f"🔥 <b>{esc(key)}</b>\n"
+                    f"{esc(a['title'])}\n\n"
+                    f"Цена: <b>{esc(a['price_text'])}</b> (~{a['price_eur']:.0f} €)\n"
+                    f"{bh_line}"
+                    f"Медиана рынка: {median:.0f} € · ниже на {ev['discount']:.0f}%\n"
+                    f"Продать реально: ~{ev['sell']:.0f} € · прибыль ~{ev['profit']:.0f} €\n"
+                    f"Выборка: {len(others)} объявл.\n{esc(a['url'])}"
+                )
+        seen_all[fam["name"]] = sorted(seen | {a["id"] for a in ads}, key=int)[-3000:]
 
-        state[s["name"]] = sorted(seen | {a["id"] for a in ads})[-2000:]
-
-    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=0))
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")))
+    print(f"Уведомлений: {alerts}")
     if total_found == 0:
-        # Ни одного объявления: сайт поменял вёрстку или блокирует запросы
         tg_send("⚠️ KP-бот: не удалось получить ни одного объявления. Проверьте логи в GitHub Actions.")
-    if first_run:
-        names = ", ".join(x["name"] for x in config.SEARCHES)
-        tg_send(f"✅ KP-бот подключён. Слежу за: {esc(names)}.\n"
-                f"Текущие объявления запомнил, буду присылать только новые ниже рынка.")
-        print("Первый запуск: всё текущее помечено как просмотренное.")
+    if new_families:
+        tg_send("✅ KP-бот: начал следить за " + esc(", ".join(new_families)) + ".\n"
+                "Текущие объявления запомнил, буду присылать только новые ниже рынка.")
     return 0
 
 

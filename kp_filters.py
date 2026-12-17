@@ -45,6 +45,11 @@ KP_STOP_PATTERNS = tuple(re.compile(p) for p in (
     r"\b(?:za\s+delove|na\s+delove|neisprav\w*|pokvaren\w*|kvar\w*|pao\s+u\s+vodu|bio\s+u\s+vodi)\b",
     r"\b(?:zamen\w*|menjan\w*)\s+(?:ekran\w*|displej\w*|kucist\w*)\b",
     r"\b(?:neoriginal\w*|nepoznat\w*\s+del\w*)\b",
+    # Общие поломки и консоли / джойстики
+    r"\bne\s+radi\b|\bosim\s+(?:kamer\w*|mikrofon\w*|zvucnik\w*|face|wi-?fi|bluetooth|tastatur\w*)",
+    r"\b(?:banovan\w*|ban\s+(?:na|naloga)|drift\w*|ne\s+cita\w*|pregreva\w*|plavo\s+svetl\w*|ne\s+puni|ne\s+ukljucuje)\b",
+    # Подделки
+    r"(?:\b1\s*:\s*1\b|master\s*cop\w*|high\s*cop\w*|\baaa\b|\bpremium\s+kopij\w*|\bkineski\b|\bclone\b)",
     # Копии, обмен, резерв
     r"\b(?:kopij\w*|replik\w*|fake|refurbished|menjam|zamena\s+za|rezervisan\w*|kapara)\b",
 ))
