@@ -23,6 +23,13 @@ BASE = "https://www.kupujemprodajem.com"
 STATE_FILE = Path(__file__).with_name("seen.json")
 ALERTS_FILE = Path(__file__).with_name("alerts.json")  # последние находки, их читает Claude
 ALERTS_KEEP = 200
+STATUS_FILE = Path(__file__).with_name("status.json")  # здоровье бота
+NEW_IDS_FILE = Path(__file__).with_name("new_ids.txt")  # находки этого запуска (в git не попадает)
+FAILS_BEFORE_WARNING = 3  # столько пустых запусков подряд считаем поломкой
+
+
+class Blocked(Exception):
+    """KP отказал (403/429): прекращаем запуск и не стучимся дальше."""
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
@@ -193,17 +200,22 @@ def _clean_chat_id(raw: str | None) -> str | None:
     return m.group(0) if m else raw.strip()
 
 
-def tg_send(text: str) -> None:
+def tg_call(method: str, **params) -> dict:
+    """Вызов Telegram. HTTPError пробрасывается; без секретов только печатает."""
     token = _clean_token(os.environ.get("TELEGRAM_TOKEN"))
     chat = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID"))
     if not token or not chat:
-        print("[dry-run]\n" + text + "\n")
-        return
-    body = urllib.parse.urlencode({
-        "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "false",
-    }).encode()
+        print(f"[dry-run {method}] {params}\n")
+        return {}
+    body = urllib.parse.urlencode({"chat_id": chat, "parse_mode": "HTML", **params}).encode()
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/{method}", data=body, timeout=30) as r:
+        return json.loads(r.read()).get("result") or {}
+
+
+def tg_send(text: str, **params) -> int | None:
+    """Отправляет сообщение и возвращает его номер (нужен, чтобы потом дописать вердикт)."""
     try:
-        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=body, timeout=30)
+        return tg_call("sendMessage", text=text, disable_web_page_preview="false", **params).get("message_id")
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")
         hint = {
@@ -218,6 +230,22 @@ def tg_send(text: str) -> None:
 
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def format_alert(al: dict) -> str:
+    bh_line = f"Батарея: {al['battery']}%\n" if al.get("battery") else ""
+    return (
+        f"🔥 <b>{esc(al['model'])}</b>\n"
+        f"{esc(al['title'])}\n\n"
+        f"Цена: <b>{esc(al['price'])}</b> (~{al['price_eur']:.0f} €)\n"
+        f"{bh_line}"
+        f"Медиана рынка: {al['median_eur']} € · ниже на {al['discount_pct']}%\n"
+        f"Оценка бота: продать ~{al['sell_eur']} € · прибыль ~{al['profit_eur']} €\n"
+        f"Выборка: {al['sample']} объявл.\n{esc(al['url'])}"
+    )
+
+
+PENDING = "⏳ <b>Claude проверяет, пока не покупай</b>\n\n"
 
 
 # ---------- main ----------
@@ -241,12 +269,37 @@ def save_alerts(new: list[dict]) -> None:
                            encoding="utf-8")
 
 
+def update_status(total_found: int, blocked: str) -> None:
+    """Пишет status.json и предупреждает один раз о поломке и один раз о восстановлении."""
+    try:
+        old = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        old = {}
+    ok = total_found > 0 and not blocked
+    fails = 0 if ok else old.get("fails_in_row", 0) + 1
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    STATUS_FILE.write_text(json.dumps({
+        "last_run": now, "last_ok": now if ok else old.get("last_ok"), "ads_read": total_found,
+        "blocked": blocked, "fails_in_row": fails,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if fails == FAILS_BEFORE_WARNING:
+        why = f"KP отказывает боту ({blocked})" if blocked else "не удалось прочитать ни одного объявления"
+        tg_send(f"⚠️ KP-бот: {why}, {fails} запуска подряд. Claude увидит это при ближайшей проверке.")
+    elif ok and old.get("fails_in_row", 0) >= FAILS_BEFORE_WARNING:
+        tg_send("✅ KP-бот снова работает.")
+
+
 def fetch_family(fam: dict) -> list[dict]:
     ads, ids = [], set()
     for query, (cat, grp), pages in fam["queries"]:
         for page in range(1, pages + 1):
             try:
                 page_ads = parse_ads(http_get(search_url(query, page, cat, grp)))
+            except urllib.error.HTTPError as e:
+                print(f"[{fam['name']}] '{query}' стр.{page}: ошибка {e}", file=sys.stderr)
+                if e.code in (403, 429):
+                    raise Blocked(f"HTTP {e.code}") from e
+                break
             except Exception as e:  # сайт недоступен — идём дальше
                 print(f"[{fam['name']}] '{query}' стр.{page}: ошибка {e}", file=sys.stderr)
                 break
@@ -270,8 +323,13 @@ def main() -> int:
     seen_all, prices = state["seen"], state["prices"]
     total_found, new_families, alerts = 0, [], []
 
+    blocked = ""
     for fam in config.FAMILIES:
-        ads = fetch_family(fam)
+        try:
+            ads = fetch_family(fam)
+        except Blocked as e:
+            blocked = str(e)
+            break
         total_found += len(ads)
         first_time = fam["name"] not in seen_all
         seen = set(seen_all.get(fam["name"], []))
@@ -302,31 +360,23 @@ def main() -> int:
                 ev = evaluate(a, median, fam)
                 if not ev:
                     continue
-                alerts.append({
+                al = {
                     "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     "id": a["id"], "model": key, "title": a["title"], "url": a["url"],
                     "price": a["price_text"], "price_eur": a["price_eur"],
                     "median_eur": round(median), "discount_pct": round(ev["discount"]),
                     "sell_eur": round(ev["sell"]), "profit_eur": round(ev["profit"]),
                     "battery": ev["bh"], "sample": len(others),
-                })
-                bh_line = f"Батарея: {ev['bh']}%\n" if ev["bh"] else ""
-                tg_send(
-                    f"🔥 <b>{esc(key)}</b>\n"
-                    f"{esc(a['title'])}\n\n"
-                    f"Цена: <b>{esc(a['price_text'])}</b> (~{a['price_eur']:.0f} €)\n"
-                    f"{bh_line}"
-                    f"Медиана рынка: {median:.0f} € · ниже на {ev['discount']:.0f}%\n"
-                    f"Продать реально: ~{ev['sell']:.0f} € · прибыль ~{ev['profit']:.0f} €\n"
-                    f"Выборка: {len(others)} объявл.\n{esc(a['url'])}"
-                )
+                }
+                al["msg_id"] = tg_send(PENDING + format_alert(al))
+                alerts.append(al)
         seen_all[fam["name"]] = sorted(seen | {a["id"] for a in ads}, key=int)[-3000:]
 
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")))
     save_alerts(alerts)
     print(f"Уведомлений: {len(alerts)}")
-    if total_found == 0:
-        tg_send("⚠️ KP-бот: не удалось получить ни одного объявления. Проверьте логи в GitHub Actions.")
+    NEW_IDS_FILE.write_text(" ".join(al["id"] for al in alerts))
+    update_status(total_found, blocked)
     if new_families:
         tg_send("✅ KP-бот: начал следить за " + esc(", ".join(new_families)) + ".\n"
                 "Текущие объявления запомнил, буду присылать только новые ниже рынка.")

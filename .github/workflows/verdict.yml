@@ -1,0 +1,37 @@
+name: Verdict
+
+on:
+  workflow_dispatch:
+    inputs:
+      verdicts:
+        description: "JSON-список вердиктов"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Post verdicts
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || vars.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || vars.TELEGRAM_CHAT_ID }}
+          VERDICTS: ${{ inputs.verdicts }}
+        run: python verdict.py
+      - name: Save verdicts
+        if: always()
+        run: |
+          git config user.name "kp-bot"
+          git config user.email "kp-bot@users.noreply.github.com"
+          [ -d verdicts ] && git add verdicts
+          git diff --cached --quiet && exit 0
+          git commit -m "verdict"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
