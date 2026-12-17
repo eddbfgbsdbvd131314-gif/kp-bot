@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 import config
@@ -20,6 +21,8 @@ from kp_filters import find_stop_matches, normalize_text, parse_kp_price, to_eur
 
 BASE = "https://www.kupujemprodajem.com"
 STATE_FILE = Path(__file__).with_name("seen.json")
+ALERTS_FILE = Path(__file__).with_name("alerts.json")  # последние находки, их читает Claude
+ALERTS_KEEP = 200
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
@@ -226,6 +229,18 @@ def load_state() -> dict:
     return state
 
 
+def save_alerts(new: list[dict]) -> None:
+    """Дописывает находки в alerts.json. Файл публичный: только данные об объявлении."""
+    if not new:
+        return
+    try:
+        old = json.loads(ALERTS_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        old = []
+    ALERTS_FILE.write_text(json.dumps((old + new)[-ALERTS_KEEP:], ensure_ascii=False, indent=1) + "\n",
+                           encoding="utf-8")
+
+
 def fetch_family(fam: dict) -> list[dict]:
     ads, ids = [], set()
     for query, (cat, grp), pages in fam["queries"]:
@@ -253,7 +268,7 @@ def main() -> int:
 
     state = load_state()
     seen_all, prices = state["seen"], state["prices"]
-    total_found, new_families, alerts = 0, [], 0
+    total_found, new_families, alerts = 0, [], []
 
     for fam in config.FAMILIES:
         ads = fetch_family(fam)
@@ -287,7 +302,14 @@ def main() -> int:
                 ev = evaluate(a, median, fam)
                 if not ev:
                     continue
-                alerts += 1
+                alerts.append({
+                    "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "id": a["id"], "model": key, "title": a["title"], "url": a["url"],
+                    "price": a["price_text"], "price_eur": a["price_eur"],
+                    "median_eur": round(median), "discount_pct": round(ev["discount"]),
+                    "sell_eur": round(ev["sell"]), "profit_eur": round(ev["profit"]),
+                    "battery": ev["bh"], "sample": len(others),
+                })
                 bh_line = f"Батарея: {ev['bh']}%\n" if ev["bh"] else ""
                 tg_send(
                     f"🔥 <b>{esc(key)}</b>\n"
@@ -301,7 +323,8 @@ def main() -> int:
         seen_all[fam["name"]] = sorted(seen | {a["id"] for a in ads}, key=int)[-3000:]
 
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")))
-    print(f"Уведомлений: {alerts}")
+    save_alerts(alerts)
+    print(f"Уведомлений: {len(alerts)}")
     if total_found == 0:
         tg_send("⚠️ KP-бот: не удалось получить ни одного объявления. Проверьте логи в GitHub Actions.")
     if new_families:
