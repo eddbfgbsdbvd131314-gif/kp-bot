@@ -1,0 +1,225 @@
+"""Мониторинг KupujemProdajem: шлёт в Telegram объявления заметно ниже рынка.
+
+Запускается по расписанию (GitHub Actions). Состояние (уже виденные объявления)
+хранится в seen.json рядом со скриптом.
+"""
+import json
+import os
+import re
+import statistics
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import config
+from kp_filters import find_stop_matches, normalize_text, parse_kp_price, to_eur
+
+BASE = "https://www.kupujemprodajem.com"
+STATE_FILE = Path(__file__).with_name("seen.json")
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
+# ---------- загрузка ----------
+
+def http_get(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "sr,en;q=0.8"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def search_url(query: str, page: int = 1, category_id=23, group_id=489) -> str:
+    # 23 = Mobilni telefoni, 489 = Apple iPhone
+    params = {"keywords": query, "order": "posted desc", "page": page}
+    if category_id:
+        params["categoryId"] = category_id
+    if group_id:
+        params["groupId"] = group_id
+    return f"{BASE}/pretraga?{urllib.parse.urlencode(params)}"
+
+
+def extract_next_data(html: str):
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def _first(d: dict, *keys):
+    for k in keys:
+        if d.get(k) not in (None, ""):
+            return d[k]
+    return None
+
+
+def _walk_ads(node, out: list):
+    """Рекурсивно ищет в JSON объекты, похожие на объявления."""
+    if isinstance(node, dict):
+        ad_id = _first(node, "id", "adId", "ad_id")
+        title = _first(node, "name", "title", "adName")
+        price = _first(node, "price", "priceValue", "price_value")
+        if ad_id and isinstance(title, str) and price is not None:
+            out.append(node)
+        for v in node.values():
+            _walk_ads(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _walk_ads(v, out)
+
+
+def parse_ads(html: str) -> list[dict]:
+    data = extract_next_data(html)
+    if data is None:
+        return []
+    # Структура KP (проверено 17.12.2026): props.initialReduxState.adNavigation.byId
+    try:
+        raw = list(data["props"]["initialReduxState"]["adNavigation"]["byId"].values())
+    except (KeyError, TypeError, AttributeError):
+        raw = []
+    if not raw:  # KP поменял вёрстку — ищем объявления по всему JSON
+        _walk_ads(data, raw)
+
+    ads, seen_ids = [], set()
+    for a in raw:
+        ad_id = str(_first(a, "id", "adId", "ad_id"))
+        if ad_id in seen_ids:
+            continue
+        seen_ids.add(ad_id)
+        if _first(a, "type", "ad_type") not in (None, "sell"):  # «kupujem» = покупка, не продажа
+            continue
+        currency = str(_first(a, "currencyAcronym", "currency") or "").lower()
+        price = _first(a, "priceNumber", "price")
+        amount, cur = parse_kp_price(f"{price} {currency}")
+        if amount is None or amount <= 0:  # «Dogovor», «Kontakt» и т.п.
+            continue
+        url = _first(a, "adUrl", "url", "link", "href") or f"/oglas/{ad_id}"
+        if url.startswith("/"):
+            url = BASE + url
+        ads.append({
+            "id": ad_id,
+            "title": str(_first(a, "name", "title", "adName")),
+            "description": str(_first(a, "descriptionSnippetDecoded", "description", "text") or ""),
+            "price_eur": round(to_eur(amount, cur, config.RSD_PER_EUR), 2),
+            "price_text": f"{amount:,.0f} {cur}".replace(",", "."),
+            "url": url,
+        })
+    return ads
+
+
+# ---------- оценка ----------
+
+def clean_ads(ads: list[dict], s: dict) -> list[dict]:
+    inc, exc = re.compile(s["include"]), re.compile(s["exclude"])
+    result = []
+    for a in ads:
+        t = normalize_text(a["title"])
+        if not inc.search(t) or exc.search(t):
+            continue
+        if not (s["min_eur"] <= a["price_eur"] <= s["max_eur"]):
+            continue
+        if find_stop_matches(f"{a['title']} {a['description']}"):
+            continue
+        result.append(a)
+    return result
+
+
+_BH = re.compile(r"(?:\b(?:bh|bat\w*|kapacitet\w*|health)\D{0,25}(\d{2,3})(?!\d)\s*(?:%|posto|procen\w*)?"
+                 r"|(\d{2,3})\s*%\s*(?:bh|bat\w*|health|kapacitet\w*))")
+
+
+def battery_health(text: str) -> int | None:
+    """Ищет «bh 87%», «87% baterija», «baterija maksimalni kapacitet 76%»."""
+    m = _BH.search(normalize_text(text))
+    if not m:
+        return None
+    v = int(m.group(1) or m.group(2))
+    return v if 50 <= v <= 100 else None
+
+
+def evaluate(ad: dict, median: float) -> dict | None:
+    buy = ad["price_eur"]
+    discount = (1 - buy / median) * 100
+    sell = median * config.MARKET_HAIRCUT
+    profit = sell * (1 - config.SELL_FEE_PCT) - config.SHIPPING_EUR - buy - buy * config.RISK_BUFFER_PCT
+    bh = battery_health(f"{ad['title']} {ad['description']}")
+    if bh is not None and bh < config.BATTERY_MIN_PCT:
+        profit -= config.BATTERY_REPLACE_EUR  # под перепродажу батарею придётся менять
+    if discount >= config.MIN_DISCOUNT_PCT and profit >= config.MIN_PROFIT_EUR:
+        return {"discount": discount, "profit": profit, "sell": sell, "bh": bh}
+    return None
+
+
+# ---------- Telegram ----------
+
+def tg_send(text: str) -> None:
+    token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("[dry-run]\n" + text + "\n")
+        return
+    body = urllib.parse.urlencode({
+        "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "false",
+    }).encode()
+    urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=body, timeout=30)
+
+
+def esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+# ---------- main ----------
+
+def main() -> int:
+    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    first_run = not state
+    total_found = 0
+
+    for s in config.SEARCHES:
+        try:
+            ads = []
+            for page in range(1, s.get("pages", 2) + 1):
+                ads += parse_ads(http_get(search_url(s["query"], page)))
+                time.sleep(3)
+        except Exception as e:  # сайт недоступен — пропускаем этот поиск
+            print(f"[{s['name']}] ошибка загрузки: {e}", file=sys.stderr)
+            continue
+
+        clean = clean_ads(ads, s)
+        total_found += len(ads)
+        seen = set(state.get(s["name"], []))
+        print(f"[{s['name']}] объявлений: {len(ads)}, чистых: {len(clean)}")
+
+        if len(clean) >= config.MIN_SAMPLE:
+            median = statistics.median(a["price_eur"] for a in clean)
+            for ad in clean:
+                if ad["id"] in seen or first_run:
+                    continue
+                ev = evaluate(ad, median)
+                if ev:
+                    tg_send(
+                        f"🔥 <b>{esc(s['name'])}</b>\n"
+                        f"{esc(ad['title'])}\n\n"
+                        f"Цена: <b>{esc(ad['price_text'])}</b> (~{ad['price_eur']:.0f} €)\n"
+                        f"Батарея: {str(ev['bh']) + '%' if ev['bh'] else 'не указана'}\n"
+                        f"Медиана рынка: {median:.0f} € · ниже на {ev['discount']:.0f}%\n"
+                        f"Продать реально: ~{ev['sell']:.0f} € · прибыль ~{ev['profit']:.0f} €\n"
+                        f"Выборка: {len(clean)} объявл.\n{esc(ad['url'])}"
+                    )
+        else:
+            print(f"[{s['name']}] мало данных для медианы, уведомления не шлём")
+
+        state[s["name"]] = sorted(seen | {a["id"] for a in ads})[-2000:]
+
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=0))
+    if total_found == 0:
+        # Ни одного объявления: сайт поменял вёрстку или блокирует запросы
+        tg_send("⚠️ KP-бот: не удалось получить ни одного объявления. Проверьте логи в GitHub Actions.")
+    if first_run:
+        names = ", ".join(x["name"] for x in config.SEARCHES)
+        tg_send(f"✅ KP-бот подключён. Слежу за: {esc(names)}.\n"
+                f"Текущие объявления запомнил, буду присылать только новые ниже рынка.")
+        print("Первый запуск: всё текущее помечено как просмотренное.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
