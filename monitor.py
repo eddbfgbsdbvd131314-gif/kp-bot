@@ -9,6 +9,7 @@ import re
 import statistics
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -151,15 +152,42 @@ def evaluate(ad: dict, median: float) -> dict | None:
 
 # ---------- Telegram ----------
 
+def _clean_token(raw: str | None) -> str | None:
+    """Достаёт токен, даже если в секрет вставили всю ссылку, слово bot или пробелы."""
+    if not raw:
+        return None
+    m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", raw)
+    return m.group(0) if m else raw.strip()
+
+
+def _clean_chat_id(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    m = re.search(r"-?\d{5,}", raw)
+    return m.group(0) if m else raw.strip()
+
+
 def tg_send(text: str) -> None:
-    token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    token = _clean_token(os.environ.get("TELEGRAM_TOKEN"))
+    chat = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID"))
     if not token or not chat:
         print("[dry-run]\n" + text + "\n")
         return
     body = urllib.parse.urlencode({
         "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "false",
     }).encode()
-    urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=body, timeout=30)
+    try:
+        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=body, timeout=30)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")
+        hint = {
+            404: "токен неверный: проверьте секрет TELEGRAM_TOKEN (только токен вида 123:ABC..., без ссылки и пробелов)",
+            401: "токен отозван или неверный: возьмите актуальный у @BotFather",
+            400: "chat_id неверный или вы не нажали Start у бота: проверьте секрет TELEGRAM_CHAT_ID",
+            403: "бот заблокирован в чате: разблокируйте его и нажмите Start",
+        }.get(e.code, "")
+        print(f"Telegram ошибка {e.code}: {hint}\nОтвет Telegram: {detail}", file=sys.stderr)
+        raise SystemExit(1)
 
 
 def esc(s: str) -> str:
