@@ -169,7 +169,12 @@ def esc(s: str) -> str:
 # ---------- main ----------
 
 def main() -> int:
-    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    if not os.environ.get("DRY_RUN") and not (os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
+        print("Нет секретов TELEGRAM_TOKEN / TELEGRAM_CHAT_ID. Добавьте их в "
+              "Settings → Secrets and variables → Actions. Для локальной проверки: DRY_RUN=1.",
+              file=sys.stderr)
+        return 1
+    state =json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
     first_run = not state
     total_found = 0
 
