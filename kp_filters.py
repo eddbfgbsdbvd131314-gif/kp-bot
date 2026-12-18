@@ -41,7 +41,7 @@ KP_STOP_PATTERNS = tuple(re.compile(p) for p in (
     rf"\b(?:face\s*id|true\s*tone)\b{G}{{0,15}}\b(?:ne\s+radi|ne\s+funkcionis\w*|nema|neispravan)\b",
     rf"\b(?:ne\s+radi|nema|bez){G}{{0,15}}\b(?:face\s*id|true\s*tone)\b",
     # Экран / железо
-    r"\b(?:razbijen\w*|naprs\w*|napuk\w*|pukao|pukotin\w*|linij\w*|flek\w*|ghost\s*touch|ne\s+pali|ne\s+puni|nema\s+mrez\w*)\b",
+    r"\b(?:razbijen\w*|naprs\w*|napuk\w*|puk(?:ao|lo|la|li|nut\w*)|pukotin\w*|linij\w*|flek\w*|ghost\s*touch|ne\s+pali|ne\s+puni|nema\s+mrez\w*)\b",
     r"\b(?:za\s+delove|na\s+delove|neisprav\w*|pokvaren\w*|kvar\w*|pao\s+u\s+vodu|bio\s+u\s+vodi)\b",
     r"\b(?:zamen\w*|menjan\w*)\s+(?:ekran\w*|displej\w*|kucist\w*)\b",
     r"\b(?:neoriginal\w*|nepoznat\w*\s+del\w*)\b",

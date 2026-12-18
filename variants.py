@@ -153,6 +153,8 @@ def dyson(t: str) -> str | None:
     products = set(re.findall(r"airwrap|supersonic|corrale|airstrait|gen\s*5|\bv\s*(?:1[0-6]|[78])\b", t))
     if len(products) > 1:  # «Airwrap / Airstrait / Corrale» — перечень
         return None
+    if "airwrap" in products and re.search(r"\bht\s*0?1\b", t):  # HT01 — это Airstrait, заголовок ошибочный
+        return None
     for pat, name in (
         (r"airwrap", "Dyson Airwrap"), (r"supersonic\s*nural", "Dyson Supersonic Nural"),
         (r"supersonic", "Dyson Supersonic"), (r"corrale", "Dyson Corrale"), (r"airstrait", "Dyson Airstrait"),
