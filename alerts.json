@@ -212,5 +212,22 @@
   "sample": 60,
   "quick_profit_din": 1300,
   "msg_id": 24
+ },
+ {
+  "time": "2026-12-18T12:21:54+00:00",
+  "id": "198245642",
+  "model": "Apple Watch SE 3 40mm",
+  "title": "Apple watch SE3 40mm full paket",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-se3-40mm-full-paket/oglas/198245642",
+  "price": "200 EUR",
+  "price_eur": 200.0,
+  "median_eur": 299,
+  "discount_pct": 33,
+  "sell_eur": 275,
+  "profit_eur": 56,
+  "battery": null,
+  "sample": 6,
+  "quick_profit_din": 3900,
+  "msg_id": 25
  }
 ]
