@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import config
+import precheck
 from variants import CLASSIFIERS
 from kp_filters import find_stop_matches, normalize_text, parse_kp_price, to_eur
 
@@ -25,6 +26,7 @@ ALERTS_FILE = Path(__file__).with_name("alerts.json")  # последние на
 ALERTS_KEEP = 200
 STATUS_FILE = Path(__file__).with_name("status.json")  # здоровье бота
 NEW_IDS_FILE = Path(__file__).with_name("new_ids.txt")  # находки этого запуска (в git не попадает)
+VERDICTS_DIR = Path(__file__).with_name("verdicts")
 FAILS_BEFORE_WARNING = 3  # столько пустых запусков подряд считаем поломкой
 
 
@@ -241,11 +243,12 @@ def format_alert(al: dict) -> str:
         f"{bh_line}"
         f"Медиана рынка: {al['median_eur']} € · ниже на {al['discount_pct']}%\n"
         f"Оценка бота: продать ~{al['sell_eur']} € · прибыль ~{al['profit_eur']} €\n"
-        f"Выборка: {al['sample']} объявл.\n{esc(al['url'])}"
+        + (f"При быстрой продаже: ~{al['quick_profit_din']} дин\n" if al.get("quick_profit_din") is not None else "")
+        + f"Выборка: {al['sample']} объявл.\n{esc(al['url'])}"
     )
 
 
-PENDING = "⏳ <b>Claude проверяет, пока не покупай</b>\n\n"
+PENDING = "⏳ <b>Похоже на выгодное. Claude проверит подробно, пока не покупай</b>\n\n"
 
 
 # ---------- main ----------
@@ -267,6 +270,30 @@ def save_alerts(new: list[dict]) -> None:
         old = []
     ALERTS_FILE.write_text(json.dumps((old + new)[-ALERTS_KEEP:], ensure_ascii=False, indent=1) + "\n",
                            encoding="utf-8")
+
+
+def save_verdict(ad_id: str, kind: str, reason: str, by: str) -> None:
+    VERDICTS_DIR.mkdir(exist_ok=True)
+    (VERDICTS_DIR / f"{ad_id}.json").write_text(json.dumps({
+        "id": ad_id, "verdict": kind, "reason": reason, "by": by,
+        "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def instant_check(ad: dict, al: dict, others: list[float], fam: dict) -> str | None:
+    """Открывает само объявление и сразу отсекает явно невыгодное. Причина или None."""
+    text = ad["description"]
+    try:
+        full = precheck.full_description(extract_next_data(http_get(ad["url"])), ad["id"])
+        print(f"Описание {ad['id']}: {len(full)} знаков")
+        text = full if len(full) > len(text) else text
+    except Exception as e:  # не открылось — решаем по короткому описанию, остальное проверит Claude
+        print(f"Объявление {ad['id']} не открылось: {e}", file=sys.stderr)
+    time.sleep(config.REQUEST_PAUSE)
+    if fam.get("battery"):
+        al["battery"] = al["battery"] or battery_health(f"{ad['title']} {text}")
+    reason, al["quick_profit_din"] = precheck.check(ad["title"], text, ad["price_eur"], others, al["battery"])
+    return reason
 
 
 def update_status(total_found: int, blocked: str) -> None:
@@ -323,7 +350,7 @@ def main() -> int:
     seen_all, prices = state["seen"], state["prices"]
     total_found, new_families, alerts = 0, [], []
 
-    blocked = ""
+    blocked, for_claude = "", []
     for fam in config.FAMILIES:
         try:
             ads = fetch_family(fam)
@@ -368,14 +395,21 @@ def main() -> int:
                     "sell_eur": round(ev["sell"]), "profit_eur": round(ev["profit"]),
                     "battery": ev["bh"], "sample": len(others),
                 }
-                al["msg_id"] = tg_send(PENDING + format_alert(al))
+                reason = instant_check(a, al, others, fam)
+                if reason:
+                    al["msg_id"] = tg_send(f"❌ <b>НЕ БЕРИ</b>\n{esc(reason)}\n\n{format_alert(al)}",
+                                           disable_notification="true")
+                    save_verdict(al["id"], "skip", reason, "bot")
+                else:
+                    al["msg_id"] = tg_send(PENDING + format_alert(al))
+                    for_claude.append(al["id"])
                 alerts.append(al)
         seen_all[fam["name"]] = sorted(seen | {a["id"] for a in ads}, key=int)[-3000:]
 
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")))
     save_alerts(alerts)
     print(f"Уведомлений: {len(alerts)}")
-    NEW_IDS_FILE.write_text(" ".join(al["id"] for al in alerts))
+    NEW_IDS_FILE.write_text(" ".join(for_claude))
     update_status(total_found, blocked)
     if new_families:
         tg_send("✅ KP-бот: начал следить за " + esc(", ".join(new_families)) + ".\n"

@@ -7,12 +7,9 @@ import json
 import os
 import sys
 import urllib.error
-from datetime import datetime, timezone
-from pathlib import Path
 
-from monitor import ALERTS_FILE, esc, format_alert, tg_call, tg_send
+from monitor import ALERTS_FILE, esc, format_alert, save_verdict, tg_call, tg_send
 
-DIR = Path(__file__).with_name("verdicts")
 HEAD = {"buy": "✅ <b>БРАТЬ</b>", "maybe": "🟡 <b>БРАТЬ, ЕСЛИ…</b>", "skip": "❌ <b>НЕ БЕРИ</b>"}
 
 
@@ -41,11 +38,7 @@ def apply(v: dict, alerts: dict) -> None:
             note += f"\n\nСообщение продавцу (нажми, чтобы скопировать):\n<code>{esc(msg)}</code>"
         extra = {"reply_to_message_id": al["msg_id"], "allow_sending_without_reply": "true"} if al.get("msg_id") else {}
         tg_send(note, **extra)
-    DIR.mkdir(exist_ok=True)
-    (DIR / f"{ad_id}.json").write_text(json.dumps({
-        "id": ad_id, "verdict": kind, "reason": v.get("reason", ""),
-        "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save_verdict(ad_id, kind, str(v.get("reason", "")), "claude")
 
 
 def main() -> int:

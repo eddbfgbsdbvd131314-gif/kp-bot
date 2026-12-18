@@ -1,0 +1,36 @@
+name: Self-test
+
+# Проверка чтения одного объявления. В Telegram ничего не отправляет.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Ссылка на объявление KP"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          URL: ${{ inputs.url }}
+        run: |
+          python - <<'PY'
+          import os, re
+          import monitor as m, precheck as p
+          url = os.environ["URL"]
+          assert url.startswith(m.BASE + "/"), "нужна ссылка на kupujemprodajem.com"
+          ad_id = re.search(r"/oglas/(\d+)", url).group(1)
+          text = p.full_description(m.extract_next_data(m.http_get(url)), ad_id)
+          print("Длина описания:", len(text))
+          print("Стоп-слова:", p.find_stop_matches(text), "| под заказ:", bool(p._ON_ORDER.search(p.normalize_text(text))))
+          print("Батарея:", m.battery_health(text))
+          PY
