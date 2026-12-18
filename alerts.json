@@ -127,5 +127,39 @@
   "sample": 10,
   "quick_profit_din": 4700,
   "msg_id": 18
+ },
+ {
+  "time": "2026-12-18T11:07:04+00:00",
+  "id": "198244604",
+  "model": "iPhone 13 Pro 128GB",
+  "title": "iphone 13 pro 128gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-128gb/oglas/198244604",
+  "price": "160 EUR",
+  "price_eur": 160.0,
+  "median_eur": 310,
+  "discount_pct": 48,
+  "sell_eur": 285,
+  "profit_eur": 109,
+  "battery": null,
+  "sample": 8,
+  "quick_profit_din": 8100,
+  "msg_id": 19
+ },
+ {
+  "time": "2026-12-18T11:08:08+00:00",
+  "id": "198244232",
+  "model": "Xbox Series S",
+  "title": "Xbox Series S 512Gb",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-s-512gb/oglas/198244232",
+  "price": "50.000 RSD",
+  "price_eur": 427.35,
+  "median_eur": 634,
+  "discount_pct": 33,
+  "sell_eur": 584,
+  "profit_eur": 121,
+  "battery": null,
+  "sample": 16,
+  "quick_profit_din": 1300,
+  "msg_id": 20
  }
 ]
