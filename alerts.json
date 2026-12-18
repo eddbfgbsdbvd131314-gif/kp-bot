@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "time": "2026-12-18T00:18:28+00:00",
+  "id": "195148771",
+  "model": "iPhone 13 Pro Max 128GB",
+  "title": "iphone 13 pro max 128gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-max-128gb/oglas/195148771",
+  "price": "279 EUR",
+  "price_eur": 279.0,
+  "median_eur": 380,
+  "discount_pct": 27,
+  "sell_eur": 350,
+  "profit_eur": 46,
+  "battery": null,
+  "sample": 9,
+  "msg_id": 11
+ }
+]
