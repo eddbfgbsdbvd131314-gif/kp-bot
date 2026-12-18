@@ -30,5 +30,37 @@
   "battery": null,
   "sample": 18,
   "msg_id": 12
+ },
+ {
+  "time": "2026-12-18T07:19:39+00:00",
+  "id": "198240656",
+  "model": "iPhone Air 256GB",
+  "title": "Iphone Air 256Gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-air-256gb/oglas/198240656",
+  "price": "479 EUR",
+  "price_eur": 479.0,
+  "median_eur": 649,
+  "discount_pct": 26,
+  "sell_eur": 597,
+  "profit_eur": 80,
+  "battery": null,
+  "sample": 13,
+  "msg_id": 13
+ },
+ {
+  "time": "2026-12-18T07:20:28+00:00",
+  "id": "193152815",
+  "model": "Dyson Airwrap",
+  "title": "dyson airwrap hs05 KOREKTNO",
+  "url": "https://www.kupujemprodajem.com/nega-i-licna-higijena/fenovi-prese-i-stajleri/dyson-airwrap-hs05-korektno/oglas/193152815",
+  "price": "350 EUR",
+  "price_eur": 350.0,
+  "median_eur": 528,
+  "discount_pct": 34,
+  "sell_eur": 486,
+  "profit_eur": 107,
+  "battery": null,
+  "sample": 12,
+  "msg_id": 14
  }
 ]
