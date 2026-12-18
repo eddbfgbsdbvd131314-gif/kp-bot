@@ -14,5 +14,21 @@
   "battery": null,
   "sample": 9,
   "msg_id": 11
+ },
+ {
+  "time": "2026-12-18T02:48:35+00:00",
+  "id": "198231209",
+  "model": "iPhone 14 Pro 128GB",
+  "title": "iPhone 14 Pro 128GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-128gb/oglas/198231209",
+  "price": "300 EUR",
+  "price_eur": 300.0,
+  "median_eur": 410,
+  "discount_pct": 27,
+  "sell_eur": 377,
+  "profit_eur": 51,
+  "battery": null,
+  "sample": 18,
+  "msg_id": 12
  }
 ]
