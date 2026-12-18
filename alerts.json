@@ -280,5 +280,39 @@
   "sample": 18,
   "quick_profit_din": 3400,
   "msg_id": 28
+ },
+ {
+  "time": "2026-12-18T14:58:06+00:00",
+  "id": "198248401",
+  "model": "iPhone 15 Pro 128GB",
+  "title": "iPhone 15 pro 128 gb e sim citaj opis",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-15-pro-128-gb-e-sim-citaj-opis/oglas/198248401",
+  "price": "310 EUR",
+  "price_eur": 310.0,
+  "median_eur": 492,
+  "discount_pct": 37,
+  "sell_eur": 453,
+  "profit_eur": 116,
+  "battery": 100,
+  "sample": 22,
+  "quick_profit_din": 10800,
+  "msg_id": 30
+ },
+ {
+  "time": "2026-12-18T14:59:19+00:00",
+  "id": "198120710",
+  "model": "Xbox Series S",
+  "title": "Xbox Series S",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-s/oglas/198120710",
+  "price": "420 EUR",
+  "price_eur": 420.0,
+  "median_eur": 590,
+  "discount_pct": 29,
+  "sell_eur": 543,
+  "profit_eur": 88,
+  "battery": null,
+  "sample": 17,
+  "quick_profit_din": -400,
+  "msg_id": 31
  }
 ]
