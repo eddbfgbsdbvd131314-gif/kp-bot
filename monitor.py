@@ -242,13 +242,15 @@ def format_alert(al: dict) -> str:
         f"Цена: <b>{esc(al['price'])}</b> (~{al['price_eur']:.0f} €)\n"
         f"{bh_line}"
         f"Медиана рынка: {al['median_eur']} € · ниже на {al['discount_pct']}%\n"
-        f"Оценка бота: продать ~{al['sell_eur']} € · прибыль ~{al['profit_eur']} €\n"
-        + (f"При быстрой продаже: ~{al['quick_profit_din']} дин\n" if al.get("quick_profit_din") is not None else "")
+        + (f"Продать примерно за {al['sell_eur']} € · прибыль ~{al['quick_profit_din']} дин\n"
+           if al.get("quick_profit_din") is not None
+           else f"Оценка бота: продать ~{al['sell_eur']} € · прибыль ~{al['profit_eur']} €\n")
+        + (f"💬 Торгуйся до <b>{al['haggle_eur']} €</b>\n" if al.get("haggle_eur") else "")
         + f"Выборка: {al['sample']} объявл.\n{esc(al['url'])}"
     )
 
 
-PENDING = "⏳ <b>Похоже на выгодное. Claude проверит подробно, пока не покупай</b>\n\n"
+PENDING = "⏳ <b>Может быть выгодно. Claude проверяет, пока не покупай</b>\n\n"
 
 
 # ---------- main ----------
@@ -292,8 +294,9 @@ def instant_check(ad: dict, al: dict, others: list[float], fam: dict) -> str | N
     time.sleep(config.REQUEST_PAUSE)
     if fam.get("battery"):
         al["battery"] = al["battery"] or battery_health(f"{ad['title']} {text}")
-    reason, al["quick_profit_din"] = precheck.check(ad["title"], text, ad["price_eur"], others, al["battery"])
-    return reason
+    res = precheck.check(ad["title"], text, ad["price_eur"], others, al["battery"])
+    al["quick_profit_din"], al["sell_eur"], al["haggle_eur"] = res["din"], res["sell"], res["haggle"]
+    return res["skip"]
 
 
 def update_status(total_found: int, blocked: str) -> None:

@@ -25,6 +25,12 @@ KP_SAFE_PHRASES = tuple(re.compile(p) for p in (
     rf"\b(?:bez|nema)\s+{_DEF}(?:{_SEP}{_DEF})*",          # bez ogrebotina i naprslina
     rf"\b{_DEF}(?:{_SEP}{_DEF})*\s+nema\b",                 # ogrebotina nema
     r"\bbez\s+(?:ulaganja|kvara)\b",
+    # «bez stick drifta», «nema drifta», «ne driftuje»
+    r"\b(?:bez|nema\w*|nikakv\w*|nije|ne)\s+(?:\w+\s+){0,2}drift\w*",
+    # копия чека или гарантии — не подделка
+    r"\bkopij\w*\s+(?:\w+\s+)?(?:fiskaln\w*|racun\w*|garan\w*)",
+    r"\b(?:fiskaln\w*|racun\w*|garan\w*)\s+(?:\w+\s+)?kopij\w*",
+    r"\b(?:nema|nisu|ne\s+prodajem)\s+(?:\w+\s+)?(?:kopij\w*|replik\w*)",
     r"\bnije\s+(?:razbijen\w*|naprs\w*|menjan\w*|otvaran\w*|popravljan\w*|zakljucan\w*|kopija|replika|fake|refurbished|pokvaren\w*)",
     r"\bnikad\s+(?:otvaran|popravljan|servisiran|menjan)\w*",
     r"\b(?:kutija|punjac|maska)\s+(?:ide\s+uz|u\s+kompletu|ima)\b",

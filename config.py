@@ -59,12 +59,12 @@ FAMILIES = [
     {
         "name": "iPhone", "kind": "iphone", "battery": True,
         "queries": [(f"iphone {n}", IPHONE, 3) for n in range(13, 19)] + [("iphone air", IPHONE, 1)],
-        "min_profit": 30, "min_discount": 15, "min_ratio": 0.5,
+        "min_profit": 25, "min_discount": 15, "min_ratio": 0.5,
     },
     {
         "name": "iPad", "kind": "ipad",
         "queries": [("ipad", IPAD, 4)],
-        "min_profit": 30, "min_discount": 18, "min_ratio": 0.5,
+        "min_profit": 25, "min_discount": 18, "min_ratio": 0.5,
     },
     {
         "name": "MacBook", "kind": "macbook",
@@ -88,13 +88,13 @@ FAMILIES = [
         "name": "Dyson", "kind": "dyson",
         "queries": [("dyson", DYSON_HAIR, 2), ("dyson", DYSON_VACUUM, 2)],
         # Много китайских копий Airwrap/Supersonic
-        "min_profit": 30, "min_discount": 20, "min_ratio": 0.55,
+        "min_profit": 25, "min_discount": 20, "min_ratio": 0.55,
         "exclude": r"\b(?:nastav\w*|dodat\w*|filter\w*|cetk\w*|glav\w*\s+za|motor|stil\b)\b",
     },
     {
         "name": "PlayStation", "kind": "playstation",
         "queries": [("ps5", PS, 3), ("ps4", PS, 2)],
-        "min_profit": 30, "min_discount": 15, "min_ratio": 0.5,
+        "min_profit": 25, "min_discount": 15, "min_ratio": 0.5,
         "exclude": r"\b(?:ventilator\w*|hladnjak\w*|vr\b|portal|kamera|cipovan\w*|jailbreak\w*|"
                    r"cip\b|modovan\w*)\b",
     },
@@ -102,7 +102,7 @@ FAMILIES = [
         "name": "Xbox", "kind": "xbox",
         "exclude": r"\b(?:cipovan\w*|rgh|jtag|360)\b",
         "queries": [("xbox", XBOX, 2)],
-        "min_profit": 30, "min_discount": 15, "min_ratio": 0.5,
+        "min_profit": 25, "min_discount": 15, "min_ratio": 0.5,
     },
     {
         "name": "Nintendo Switch", "kind": "nintendo",
@@ -113,7 +113,7 @@ FAMILIES = [
     {
         "name": "Steam Deck", "kind": "steam_deck",
         "queries": [("steam deck", OTHER_CONSOLES, 1)],
-        "min_profit": 30, "min_discount": 15, "min_ratio": 0.5,
+        "min_profit": 25, "min_discount": 15, "min_ratio": 0.5,
     },
     {
         "name": "Джойстики", "kind": "controller",
