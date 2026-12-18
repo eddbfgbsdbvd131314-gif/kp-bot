@@ -1,4 +1,5 @@
 """Сразу после находки запускает проверку Claude (нужен секрет CLAUDE_FIRE_TOKEN).
+В секрет вставляются вместе Fire URL и токен задачи, в любом порядке.
 
 Передаёт только номера объявлений. Если секрета нет или запуск не удался,
 находки подберёт плановая проверка, поэтому ошибка здесь не роняет бота.
@@ -13,18 +14,19 @@ import urllib.request
 
 from monitor import NEW_IDS_FILE
 
-URL = "https://api.anthropic.com/v1/claude_code/routines/trig_01HyrRMe2s7SA74XjFcfsdcZ/fire"
+URL = "https://api.anthropic.com/v1/claude_code/routines/{}/fire"
 
 
 def main() -> None:
     ids = NEW_IDS_FILE.read_text().split() if NEW_IDS_FILE.exists() else []
     if not ids:
         return
-    m = re.search(r"sk-ant-[A-Za-z0-9_-]+", os.environ.get("CLAUDE_FIRE_TOKEN", ""))
-    if not m:
-        print("CLAUDE_FIRE_TOKEN не задан: находки проверит плановая проверка.")
+    secret = os.environ.get("CLAUDE_FIRE_TOKEN", "")
+    m, task = re.search(r"sk-ant-[A-Za-z0-9_-]+", secret), re.search(r"trig_[A-Za-z0-9]+", secret)
+    if not m or not task:
+        print("CLAUDE_FIRE_TOKEN не задан или в нём нет ссылки либо токена: находки проверит плановая проверка.")
         return
-    req = urllib.request.Request(URL, data=json.dumps({"text": "new_ids: " + " ".join(ids)}).encode(), headers={
+    req = urllib.request.Request(URL.format(task.group(0)), data=json.dumps({"text": "new_ids: " + " ".join(ids)}).encode(), headers={
         "Authorization": f"Bearer {m.group(0)}", "anthropic-version": "2023-06-01",
         "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"})
     for attempt in range(2):
