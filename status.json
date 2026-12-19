@@ -1,7 +1,7 @@
 {
- "last_run": "2026-12-19T02:02:53+00:00",
+ "last_run": "2026-12-19T02:38:18+00:00",
  "last_ok": "2026-12-19T02:02:53+00:00",
- "ads_read": 1340,
- "blocked": "",
- "fails_in_row": 0
+ "ads_read": 0,
+ "blocked": "HTTP 403",
+ "fails_in_row": 1
 }
