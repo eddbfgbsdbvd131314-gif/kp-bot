@@ -796,5 +796,41 @@
   "quick_profit_din": 2200,
   "haggle_eur": 90,
   "msg_id": 70
+ },
+ {
+  "time": "2026-12-19T13:34:43+00:00",
+  "id": "197239113",
+  "model": "iPhone 17 Pro 512GB · новый",
+  "title": "Iphone 17 pro 512gb, Blue, E-sim, Novo, Garancija!",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-17-pro-512gb-blue-e-sim-novo-garancija/oglas/197239113",
+  "price": "1.100 EUR",
+  "price_eur": 1100.0,
+  "median_eur": 1314,
+  "discount_pct": 16,
+  "sell_eur": 1080,
+  "profit_eur": 26,
+  "battery": null,
+  "sample": 6,
+  "quick_profit_din": -2900,
+  "haggle_eur": 1050,
+  "msg_id": 72
+ },
+ {
+  "time": "2026-12-19T13:35:49+00:00",
+  "id": "198265279",
+  "model": "Dyson Airwrap",
+  "title": "Dyson airwrap complete",
+  "url": "https://www.kupujemprodajem.com/nega-i-licna-higijena/fenovi-prese-i-stajleri/dyson-airwrap-complete/oglas/198265279",
+  "price": "300 EUR",
+  "price_eur": 300.0,
+  "median_eur": 480,
+  "discount_pct": 38,
+  "sell_eur": 408,
+  "profit_eur": 116,
+  "battery": null,
+  "sample": 31,
+  "quick_profit_din": 12100,
+  "haggle_eur": null,
+  "msg_id": 73
  }
 ]
