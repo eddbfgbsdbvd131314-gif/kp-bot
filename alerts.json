@@ -832,5 +832,41 @@
   "quick_profit_din": 12100,
   "haggle_eur": null,
   "msg_id": 73
+ },
+ {
+  "time": "2026-12-19T14:07:16+00:00",
+  "id": "198265602",
+  "model": "iPhone 13 256GB",
+  "title": "iPhone 13 pink 256gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pink-256gb/oglas/198265602",
+  "price": "180 EUR",
+  "price_eur": 180.0,
+  "median_eur": 280,
+  "discount_pct": 36,
+  "sell_eur": 218,
+  "profit_eur": 60,
+  "battery": 77,
+  "sample": 6,
+  "quick_profit_din": 3800,
+  "haggle_eur": null,
+  "msg_id": 74
+ },
+ {
+  "time": "2026-12-19T14:08:26+00:00",
+  "id": "198266056",
+  "model": "PS5 Slim Disk",
+  "title": "Sony PS5 slim, garancija, GTA 6 + dodatne igre",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/sony-ps5-slim-garancija-gta-6-dodatne-igre/oglas/198266056",
+  "price": "700 EUR",
+  "price_eur": 700.0,
+  "median_eur": 868,
+  "discount_pct": 19,
+  "sell_eur": 760,
+  "profit_eur": 44,
+  "battery": null,
+  "sample": 26,
+  "quick_profit_din": 6400,
+  "haggle_eur": null,
+  "msg_id": 75
  }
 ]
