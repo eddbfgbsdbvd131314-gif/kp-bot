@@ -580,5 +580,23 @@
   "quick_profit_din": 2700,
   "haggle_eur": 395,
   "msg_id": 52
+ },
+ {
+  "time": "2026-12-19T08:53:21+00:00",
+  "id": "190541240",
+  "model": "Dyson Airstrait",
+  "title": "Dyson airstrait - Jasper Plum HT01",
+  "url": "https://www.kupujemprodajem.com/nega-i-licna-higijena/fenovi-prese-i-stajleri/dyson-airstrait-jasper-plum-ht01/oglas/190541240",
+  "price": "230 EUR",
+  "price_eur": 230.0,
+  "median_eur": 369,
+  "discount_pct": 38,
+  "sell_eur": 284,
+  "profit_eur": 88,
+  "battery": null,
+  "sample": 11,
+  "quick_profit_din": 5700,
+  "haggle_eur": null,
+  "msg_id": 55
  }
 ]
