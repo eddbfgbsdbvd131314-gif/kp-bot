@@ -1156,5 +1156,23 @@
   "quick_profit_din": 1900,
   "haggle_eur": null,
   "msg_id": 101
+ },
+ {
+  "time": "2026-12-19T20:12:49+00:00",
+  "id": "198272284",
+  "model": "PS5 Fat Disk",
+  "title": "Ps5",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps5/oglas/198272284",
+  "price": "75.000 RSD",
+  "price_eur": 641.03,
+  "median_eur": 785,
+  "discount_pct": 18,
+  "sell_eur": 665,
+  "profit_eur": 31,
+  "battery": null,
+  "sample": 38,
+  "quick_profit_din": 2200,
+  "haggle_eur": 630,
+  "msg_id": 102
  }
 ]
