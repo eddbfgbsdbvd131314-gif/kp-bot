@@ -1192,5 +1192,23 @@
   "quick_profit_din": 5700,
   "haggle_eur": null,
   "msg_id": 104
+ },
+ {
+  "time": "2026-12-19T22:13:57+00:00",
+  "id": "176269654",
+  "model": "DualSense",
+  "title": "PS5 Dualsense Džojstici - Više boja - ČITAJ opis",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation-delovi-i-oprema/ps5-dualsense-dzojstici-vise-boja-citaj-opis/oglas/176269654",
+  "price": "4.200 RSD",
+  "price_eur": 35.9,
+  "median_eur": 69,
+  "discount_pct": 48,
+  "sell_eur": 62,
+  "profit_eur": 20,
+  "battery": null,
+  "sample": 79,
+  "quick_profit_din": 2500,
+  "haggle_eur": null,
+  "msg_id": 106
  }
 ]
