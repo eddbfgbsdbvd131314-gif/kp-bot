@@ -1966,5 +1966,23 @@
   "quick_profit_din": 34300,
   "haggle_eur": null,
   "msg_id": 173
+ },
+ {
+  "time": "2026-12-20T23:00:58+00:00",
+  "id": "198314186",
+  "model": "iPhone 16 Pro 128GB",
+  "title": "Apple iPhone 16 Pro 128GB – 91% Battery Health",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-16-pro-128gb-91-battery-health/oglas/198314186",
+  "price": "460 EUR",
+  "price_eur": 460.0,
+  "median_eur": 602,
+  "discount_pct": 24,
+  "sell_eur": 567,
+  "profit_eur": 57,
+  "battery": 91,
+  "sample": 52,
+  "quick_profit_din": 12000,
+  "haggle_eur": null,
+  "msg_id": 174
  }
 ]
