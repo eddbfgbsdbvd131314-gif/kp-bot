@@ -1624,5 +1624,23 @@
   "quick_profit_din": 4900,
   "haggle_eur": null,
   "msg_id": 142
+ },
+ {
+  "time": "2026-12-20T15:17:33+00:00",
+  "id": "198030351",
+  "model": "iPhone 14 128GB",
+  "title": "IPhone 14 128Gb BH 85% Prodaja / Zamena",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-128gb-bh-85-prodaja-zamena/oglas/198030351",
+  "price": "220 EUR",
+  "price_eur": 220.0,
+  "median_eur": 299,
+  "discount_pct": 26,
+  "sell_eur": 247,
+  "profit_eur": 35,
+  "battery": 85,
+  "sample": 76,
+  "quick_profit_din": 2600,
+  "haggle_eur": 215,
+  "msg_id": 143
  }
 ]
