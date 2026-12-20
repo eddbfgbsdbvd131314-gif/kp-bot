@@ -1876,5 +1876,23 @@
   "quick_profit_din": 8500,
   "haggle_eur": null,
   "msg_id": 168
+ },
+ {
+  "time": "2026-12-20T20:05:41+00:00",
+  "id": "198311146",
+  "model": "Xbox Series X · новый",
+  "title": "Xbox Series X 1TB SSD - NOV Džojstik",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-x-1tb-ssd-nov-dzojstik/oglas/198311146",
+  "price": "720 EUR",
+  "price_eur": 720.0,
+  "median_eur": 935,
+  "discount_pct": 23,
+  "sell_eur": 684,
+  "profit_eur": 85,
+  "battery": null,
+  "sample": 6,
+  "quick_profit_din": -4800,
+  "haggle_eur": 650,
+  "msg_id": 169
  }
 ]
