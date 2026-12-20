@@ -1858,5 +1858,23 @@
   "quick_profit_din": 11700,
   "haggle_eur": null,
   "msg_id": 160
+ },
+ {
+  "time": "2026-12-20T19:35:04+00:00",
+  "id": "198310858",
+  "model": "iPhone 16 Pro Max 256GB",
+  "title": "iPhone 16 Pro Max 256GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-pro-max-256gb/oglas/198310858",
+  "price": "540 EUR",
+  "price_eur": 540.0,
+  "median_eur": 699,
+  "discount_pct": 23,
+  "sell_eur": 618,
+  "profit_eur": 60,
+  "battery": 91,
+  "sample": 65,
+  "quick_profit_din": 8500,
+  "haggle_eur": null,
+  "msg_id": 168
  }
 ]
