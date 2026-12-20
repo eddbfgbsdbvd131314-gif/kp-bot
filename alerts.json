@@ -1480,5 +1480,41 @@
   "quick_profit_din": 10500,
   "haggle_eur": null,
   "msg_id": 130
+ },
+ {
+  "time": "2026-12-20T12:16:32+00:00",
+  "id": "198288801",
+  "model": "PS5 Fat Digital",
+  "title": "Ps5 digital",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps5-digital/oglas/198288801",
+  "price": "50.000 RSD",
+  "price_eur": 427.35,
+  "median_eur": 800,
+  "discount_pct": 47,
+  "sell_eur": 618,
+  "profit_eur": 273,
+  "battery": null,
+  "sample": 6,
+  "quick_profit_din": 21700,
+  "haggle_eur": null,
+  "msg_id": 131
+ },
+ {
+  "time": "2026-12-20T12:16:43+00:00",
+  "id": "198301094",
+  "model": "Xbox Series S",
+  "title": "Xbox series S 2 dzoistika",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-s-2-dzoistika/oglas/198301094",
+  "price": "420 EUR",
+  "price_eur": 420.0,
+  "median_eur": 528,
+  "discount_pct": 20,
+  "sell_eur": 428,
+  "profit_eur": 31,
+  "battery": null,
+  "sample": 24,
+  "quick_profit_din": 300,
+  "haggle_eur": 395,
+  "msg_id": 132
  }
 ]
