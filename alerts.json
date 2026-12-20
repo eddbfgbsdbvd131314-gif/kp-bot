@@ -1354,5 +1354,41 @@
   "quick_profit_din": 3200,
   "haggle_eur": null,
   "msg_id": 119
+ },
+ {
+  "time": "2026-12-20T09:48:10+00:00",
+  "id": "198297772",
+  "model": "iPhone 15 Pro 128GB",
+  "title": "iPhone 15 Pro 128gb/ Bat 79% Odlican",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-15-pro-128gb-bat-79-odlican/oglas/198297772",
+  "price": "360 EUR",
+  "price_eur": 360.0,
+  "median_eur": 497,
+  "discount_pct": 28,
+  "sell_eur": 410,
+  "profit_eur": 32,
+  "battery": 79,
+  "sample": 42,
+  "quick_profit_din": 5300,
+  "haggle_eur": null,
+  "msg_id": 122
+ },
+ {
+  "time": "2026-12-20T09:48:51+00:00",
+  "id": "195012391",
+  "model": "Dyson Airstrait",
+  "title": "Dyson airstrait",
+  "url": "https://www.kupujemprodajem.com/nega-i-licna-higijena/fenovi-prese-i-stajleri/dyson-airstrait/oglas/195012391",
+  "price": "260 EUR",
+  "price_eur": 260.0,
+  "median_eur": 354,
+  "discount_pct": 27,
+  "sell_eur": 276,
+  "profit_eur": 42,
+  "battery": null,
+  "sample": 18,
+  "quick_profit_din": 1200,
+  "haggle_eur": 245,
+  "msg_id": 123
  }
 ]
