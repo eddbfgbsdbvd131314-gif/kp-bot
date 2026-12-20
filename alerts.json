@@ -1516,5 +1516,23 @@
   "quick_profit_din": 300,
   "haggle_eur": 395,
   "msg_id": 132
+ },
+ {
+  "time": "2026-12-20T13:02:18+00:00",
+  "id": "198302582",
+  "model": "PS5 Slim Disk",
+  "title": "Ps5 PlayStation 5 Slim 850GB + GTA 6",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps5-playstation-5-slim-850gb-gta-6/oglas/198302582",
+  "price": "690 EUR",
+  "price_eur": 690.0,
+  "median_eur": 860,
+  "discount_pct": 20,
+  "sell_eur": 760,
+  "profit_eur": 48,
+  "battery": null,
+  "sample": 33,
+  "quick_profit_din": 7600,
+  "haggle_eur": null,
+  "msg_id": 136
  }
 ]
