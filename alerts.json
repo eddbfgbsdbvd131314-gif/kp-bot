@@ -1642,5 +1642,23 @@
   "quick_profit_din": 2600,
   "haggle_eur": 215,
   "msg_id": 143
+ },
+ {
+  "time": "2026-12-20T15:52:22+00:00",
+  "id": "198306023",
+  "model": "Apple Watch Series 12 46mm",
+  "title": "Apple Watch Series 12 46mm/Garancija 2 Godine/Novooo",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-series-12-46mm-garancija-2-godine-novooo/oglas/198306023",
+  "price": "500 EUR",
+  "price_eur": 500.0,
+  "median_eur": 760,
+  "discount_pct": 34,
+  "sell_eur": 500,
+  "profit_eur": 159,
+  "battery": null,
+  "sample": 21,
+  "quick_profit_din": -600,
+  "haggle_eur": 465,
+  "msg_id": 147
  }
 ]
