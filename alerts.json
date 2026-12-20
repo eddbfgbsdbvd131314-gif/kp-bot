@@ -1408,5 +1408,41 @@
   "quick_profit_din": 3300,
   "haggle_eur": null,
   "msg_id": 124
+ },
+ {
+  "time": "2026-12-20T11:14:52+00:00",
+  "id": "198299006",
+  "model": "Apple Watch Series 11 42mm",
+  "title": "Apple Watch 11 (42mm) Jet Black (GPS) /GARANCIJA 2027/",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-11-42mm-jet-black-gps-garancija-2027/oglas/198299006",
+  "price": "289 EUR",
+  "price_eur": 289.0,
+  "median_eur": 400,
+  "discount_pct": 28,
+  "sell_eur": 332,
+  "profit_eur": 54,
+  "battery": null,
+  "sample": 7,
+  "quick_profit_din": 4500,
+  "haggle_eur": null,
+  "msg_id": 127
+ },
+ {
+  "time": "2026-12-20T11:14:55+00:00",
+  "id": "198299302",
+  "model": "Apple Watch Series 11 46mm",
+  "title": "Apple Watch 11 (46mm) Rose Gold (GPS) /KAO NOVO/",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-11-46mm-rose-gold-gps-kao-novo/oglas/198299302",
+  "price": "289 EUR",
+  "price_eur": 289.0,
+  "median_eur": 369,
+  "discount_pct": 22,
+  "sell_eur": 259,
+  "profit_eur": 25,
+  "battery": null,
+  "sample": 9,
+  "quick_profit_din": -4100,
+  "haggle_eur": null,
+  "msg_id": 128
  }
 ]
