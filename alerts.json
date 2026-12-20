@@ -1660,5 +1660,41 @@
   "quick_profit_din": -600,
   "haggle_eur": 465,
   "msg_id": 147
+ },
+ {
+  "time": "2026-12-20T16:44:27+00:00",
+  "id": "198306236",
+  "model": "Apple Watch Series 11 46mm",
+  "title": "Apple Watch 11 GPS 46mm",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-11-gps-46mm/oglas/198306236",
+  "price": "250 EUR",
+  "price_eur": 250.0,
+  "median_eur": 329,
+  "discount_pct": 24,
+  "sell_eur": 261,
+  "profit_eur": 30,
+  "battery": null,
+  "sample": 10,
+  "quick_profit_din": 700,
+  "haggle_eur": 230,
+  "msg_id": 148
+ },
+ {
+  "time": "2026-12-20T16:44:55+00:00",
+  "id": "198306419",
+  "model": "PS4 Pro",
+  "title": "Sony Ps4 Pro",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/sony-ps4-pro/oglas/198306419",
+  "price": "170 EUR",
+  "price_eur": 170.0,
+  "median_eur": 249,
+  "discount_pct": 32,
+  "sell_eur": 228,
+  "profit_eur": 42,
+  "battery": null,
+  "sample": 31,
+  "quick_profit_din": 6200,
+  "haggle_eur": null,
+  "msg_id": 149
  }
 ]
