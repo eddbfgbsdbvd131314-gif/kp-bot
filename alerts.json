@@ -1444,5 +1444,41 @@
   "quick_profit_din": -4100,
   "haggle_eur": null,
   "msg_id": 128
+ },
+ {
+  "time": "2026-12-20T11:45:15+00:00",
+  "id": "198300639",
+  "model": "iPhone 17 Pro Max 256GB",
+  "title": "Apple iPhone 17 Pro Max Deep Blue (256GB)",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-17-pro-max-deep-blue-256gb/oglas/198300639",
+  "price": "820 EUR",
+  "price_eur": 820.0,
+  "median_eur": 990,
+  "discount_pct": 17,
+  "sell_eur": 855,
+  "profit_eur": 28,
+  "battery": 93,
+  "sample": 43,
+  "quick_profit_din": 3500,
+  "haggle_eur": null,
+  "msg_id": 129
+ },
+ {
+  "time": "2026-12-20T11:46:20+00:00",
+  "id": "198300416",
+  "model": "PS5 Fat Disk",
+  "title": "Sony PS5 Fat Disk",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/sony-ps5-fat-disk/oglas/198300416",
+  "price": "570 EUR",
+  "price_eur": 570.0,
+  "median_eur": 769,
+  "discount_pct": 26,
+  "sell_eur": 665,
+  "profit_eur": 93,
+  "battery": null,
+  "sample": 43,
+  "quick_profit_din": 10500,
+  "haggle_eur": null,
+  "msg_id": 130
  }
 ]
