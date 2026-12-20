@@ -1984,5 +1984,41 @@
   "quick_profit_din": 12000,
   "haggle_eur": null,
   "msg_id": 174
+ },
+ {
+  "time": "2026-12-20T23:34:24+00:00",
+  "id": "198314490",
+  "model": "iPhone 13 Pro 128GB",
+  "title": "Iphone 13 Pro 128Gb Grey",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-128gb-grey/oglas/198314490",
+  "price": "270 EUR",
+  "price_eur": 270.0,
+  "median_eur": 380,
+  "discount_pct": 29,
+  "sell_eur": 304,
+  "profit_eur": 56,
+  "battery": 87,
+  "sample": 56,
+  "quick_profit_din": 3400,
+  "haggle_eur": null,
+  "msg_id": 175
+ },
+ {
+  "time": "2026-12-20T23:35:17+00:00",
+  "id": "198314492",
+  "model": "PS5 Slim Digital",
+  "title": "Sony PlayStation 5 Slim PS5 Digital Edition 825GB",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/sony-playstation-5-slim-ps5-digital-edition-825gb/oglas/198314492",
+  "price": "400 EUR",
+  "price_eur": 400.0,
+  "median_eur": 800,
+  "discount_pct": 50,
+  "sell_eur": 693,
+  "profit_eur": 303,
+  "battery": null,
+  "sample": 19,
+  "quick_profit_din": 33600,
+  "haggle_eur": null,
+  "msg_id": 176
  }
 ]
