@@ -1318,5 +1318,41 @@
   "quick_profit_din": -1100,
   "haggle_eur": 235,
   "msg_id": 112
+ },
+ {
+  "time": "2026-12-20T08:38:13+00:00",
+  "id": "198296548",
+  "model": "iPhone 13 Pro Max 128GB",
+  "title": "Iphone 13 Pro Max 128GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-max-128gb/oglas/198296548",
+  "price": "250 EUR",
+  "price_eur": 250.0,
+  "median_eur": 374,
+  "discount_pct": 33,
+  "sell_eur": 298,
+  "profit_eur": 72,
+  "battery": 72,
+  "sample": 29,
+  "quick_profit_din": 5100,
+  "haggle_eur": null,
+  "msg_id": 118
+ },
+ {
+  "time": "2026-12-20T08:38:16+00:00",
+  "id": "198296374",
+  "model": "iPhone 15 128GB",
+  "title": "Iphone 15 128gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-15-128gb/oglas/198296374",
+  "price": "300 EUR",
+  "price_eur": 300.0,
+  "median_eur": 389,
+  "discount_pct": 23,
+  "sell_eur": 332,
+  "profit_eur": 32,
+  "battery": null,
+  "sample": 79,
+  "quick_profit_din": 3200,
+  "haggle_eur": null,
+  "msg_id": 119
  }
 ]
