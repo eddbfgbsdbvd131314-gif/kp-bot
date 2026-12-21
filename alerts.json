@@ -2902,5 +2902,41 @@
   "quick_profit_din": 8600,
   "haggle_eur": null,
   "msg_id": 250
+ },
+ {
+  "time": "2026-12-21T22:23:29+00:00",
+  "id": "198335166",
+  "model": "Apple Watch Series 12 46mm",
+  "title": "apple Watch 12 46mm Black 24mGarancija",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-12-46mm-black-24mgarancija/oglas/198335166",
+  "price": "460 EUR",
+  "price_eur": 460.0,
+  "median_eur": 760,
+  "discount_pct": 39,
+  "sell_eur": 479,
+  "profit_eur": 202,
+  "battery": null,
+  "sample": 28,
+  "quick_profit_din": 1600,
+  "haggle_eur": 445,
+  "msg_id": 259
+ },
+ {
+  "time": "2026-12-21T22:24:01+00:00",
+  "id": "198334738",
+  "model": "PS5 Fat Disk · новый",
+  "title": "Ps5 vakum 2 godine garancija akcija",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps5-vakum-2-godine-garancija-akcija/oglas/198334738",
+  "price": "800 EUR",
+  "price_eur": 800.0,
+  "median_eur": 975,
+  "discount_pct": 18,
+  "sell_eur": 864,
+  "profit_eur": 36,
+  "battery": null,
+  "sample": 9,
+  "quick_profit_din": 6900,
+  "haggle_eur": null,
+  "msg_id": 260
  }
 ]
