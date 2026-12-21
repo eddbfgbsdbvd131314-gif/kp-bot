@@ -2938,5 +2938,41 @@
   "quick_profit_din": 6900,
   "haggle_eur": null,
   "msg_id": 260
+ },
+ {
+  "time": "2026-12-21T23:01:07+00:00",
+  "id": "198335559",
+  "model": "PS5 Slim Digital",
+  "title": "Sony PlayStation 5 Slim PS5 Digital Edition 825GB",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/sony-playstation-5-slim-ps5-digital-edition-825gb/oglas/198335559",
+  "price": "400 EUR",
+  "price_eur": 400.0,
+  "median_eur": 800,
+  "discount_pct": 50,
+  "sell_eur": 676,
+  "profit_eur": 303,
+  "battery": null,
+  "sample": 27,
+  "quick_profit_din": 31800,
+  "haggle_eur": null,
+  "msg_id": 261
+ },
+ {
+  "time": "2026-12-21T23:01:16+00:00",
+  "id": "198335617",
+  "model": "Xbox Series S",
+  "title": "XBOX Series S 512GB",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-s-512gb/oglas/198335617",
+  "price": "300 EUR",
+  "price_eur": 300.0,
+  "median_eur": 493,
+  "discount_pct": 39,
+  "sell_eur": 408,
+  "profit_eur": 128,
+  "battery": null,
+  "sample": 40,
+  "quick_profit_din": 12100,
+  "haggle_eur": null,
+  "msg_id": 262
  }
 ]
