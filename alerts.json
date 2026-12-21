@@ -2290,5 +2290,41 @@
   "quick_profit_din": 2900,
   "haggle_eur": 55,
   "msg_id": 191
+ },
+ {
+  "time": "2026-12-21T12:07:16+00:00",
+  "id": "195672147",
+  "model": "iPhone 14 Pro Max 128GB",
+  "title": "Apple Iphone 14 Pro Max 128GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-14-pro-max-128gb/oglas/195672147",
+  "price": "349 EUR",
+  "price_eur": 349.0,
+  "median_eur": 450,
+  "discount_pct": 22,
+  "sell_eur": 380,
+  "profit_eur": 36,
+  "battery": 88,
+  "sample": 65,
+  "quick_profit_din": 3000,
+  "haggle_eur": null,
+  "msg_id": 192
+ },
+ {
+  "time": "2026-12-21T12:08:18+00:00",
+  "id": "198321785",
+  "model": "PS4",
+  "title": "Ps4",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps4/oglas/198321785",
+  "price": "120 EUR",
+  "price_eur": 120.0,
+  "median_eur": 200,
+  "discount_pct": 40,
+  "sell_eur": 161,
+  "profit_eur": 51,
+  "battery": null,
+  "sample": 51,
+  "quick_profit_din": 4200,
+  "haggle_eur": null,
+  "msg_id": 193
  }
 ]
