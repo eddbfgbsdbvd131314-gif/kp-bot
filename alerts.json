@@ -2542,5 +2542,41 @@
   "quick_profit_din": 12900,
   "haggle_eur": null,
   "msg_id": 205
+ },
+ {
+  "time": "2026-12-21T15:27:16+00:00",
+  "id": "198041989",
+  "model": "iPhone 13 256GB",
+  "title": "Iphone 13 256gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-256gb/oglas/198041989",
+  "price": "170 EUR",
+  "price_eur": 170.0,
+  "median_eur": 280,
+  "discount_pct": 39,
+  "sell_eur": 218,
+  "profit_eur": 71,
+  "battery": null,
+  "sample": 13,
+  "quick_profit_din": 5100,
+  "haggle_eur": null,
+  "msg_id": 206
+ },
+ {
+  "time": "2026-12-21T15:27:49+00:00",
+  "id": "196581979",
+  "model": "Apple Watch Ultra 3 49mm",
+  "title": "Apple Watch Ultra 3 49mm Natural",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-ultra-3-49mm-natural/oglas/196581979",
+  "price": "619 EUR",
+  "price_eur": 619.0,
+  "median_eur": 828,
+  "discount_pct": 25,
+  "sell_eur": 593,
+  "profit_eur": 94,
+  "battery": null,
+  "sample": 25,
+  "quick_profit_din": -3700,
+  "haggle_eur": 560,
+  "msg_id": 207
  }
 ]
