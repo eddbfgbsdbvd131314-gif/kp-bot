@@ -2578,5 +2578,41 @@
   "quick_profit_din": -3700,
   "haggle_eur": 560,
   "msg_id": 207
+ },
+ {
+  "time": "2026-12-21T16:13:09+00:00",
+  "id": "197914551",
+  "model": "iPhone 14 Pro 256GB",
+  "title": "Apple iphone 14 Pro 256 gb sim free",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-14-pro-256-gb-sim-free/oglas/197914551",
+  "price": "289 EUR",
+  "price_eur": 289.0,
+  "median_eur": 420,
+  "discount_pct": 31,
+  "sell_eur": 350,
+  "profit_eur": 72,
+  "battery": 79,
+  "sample": 26,
+  "quick_profit_din": 6600,
+  "haggle_eur": null,
+  "msg_id": 208
+ },
+ {
+  "time": "2026-12-21T16:13:12+00:00",
+  "id": "198327141",
+  "model": "iPhone 16 Pro Max 256GB",
+  "title": "iPhone 16 pro max 256gb Mali piksel!",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-pro-max-256gb-mali-piksel/oglas/198327141",
+  "price": "499 EUR",
+  "price_eur": 499.0,
+  "median_eur": 699,
+  "discount_pct": 29,
+  "sell_eur": 618,
+  "profit_eur": 104,
+  "battery": 86,
+  "sample": 79,
+  "quick_profit_din": 13300,
+  "haggle_eur": null,
+  "msg_id": 209
  }
 ]
