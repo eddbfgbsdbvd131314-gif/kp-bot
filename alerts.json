@@ -2038,5 +2038,23 @@
   "quick_profit_din": 1400,
   "haggle_eur": 395,
   "msg_id": 177
+ },
+ {
+  "time": "2026-12-21T06:31:33+00:00",
+  "id": "198316165",
+  "model": "iPhone 14 Pro 256GB",
+  "title": "Iphone 14 Pro 256 GB Space Black",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-256-gb-space-black/oglas/198316165",
+  "price": "290 EUR",
+  "price_eur": 290.0,
+  "median_eur": 420,
+  "discount_pct": 31,
+  "sell_eur": 380,
+  "profit_eur": 71,
+  "battery": null,
+  "sample": 20,
+  "quick_profit_din": 9900,
+  "haggle_eur": null,
+  "msg_id": 178
  }
 ]
