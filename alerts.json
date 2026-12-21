@@ -2722,5 +2722,23 @@
   "quick_profit_din": 1800,
   "haggle_eur": 60,
   "msg_id": 215
+ },
+ {
+  "time": "2026-12-21T19:46:20+00:00",
+  "id": "198331795",
+  "model": "Apple Watch Ultra 2 49mm",
+  "title": "Apple Watch Ultra 2 49mm 100%BH  PERFEKTAN",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-ultra-2-49mm-100-bh-perfektan/oglas/198331795",
+  "price": "379 EUR",
+  "price_eur": 379.0,
+  "median_eur": 599,
+  "discount_pct": 37,
+  "sell_eur": 373,
+  "profit_eur": 141,
+  "battery": null,
+  "sample": 17,
+  "quick_profit_din": -1300,
+  "haggle_eur": 340,
+  "msg_id": 240
  }
 ]
