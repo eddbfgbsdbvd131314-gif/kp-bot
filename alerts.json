@@ -2668,5 +2668,23 @@
   "quick_profit_din": 3800,
   "haggle_eur": null,
   "msg_id": 212
+ },
+ {
+  "time": "2026-12-21T17:33:58+00:00",
+  "id": "195680450",
+  "model": "Dyson V15",
+  "title": "Usisivač Dyson V15 Detect Absolute",
+  "url": "https://www.kupujemprodajem.com/bela-tehnika-i-kucni-aparati/usisivaci-i-parocistaci/usisivac-dyson-v15-detect-absolute/oglas/195680450",
+  "price": "350 EUR",
+  "price_eur": 350.0,
+  "median_eur": 620,
+  "discount_pct": 44,
+  "sell_eur": 565,
+  "profit_eur": 191,
+  "battery": null,
+  "sample": 11,
+  "quick_profit_din": 24600,
+  "haggle_eur": null,
+  "msg_id": 213
  }
 ]
