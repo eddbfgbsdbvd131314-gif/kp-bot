@@ -2704,5 +2704,23 @@
   "quick_profit_din": 9100,
   "haggle_eur": null,
   "msg_id": 214
+ },
+ {
+  "time": "2026-12-21T19:02:09+00:00",
+  "id": "197918400",
+  "model": "Apple Watch Series 7 45mm",
+  "title": "Apple watch 7 45mm BH75% TOP STANJE",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-7-45mm-bh75-top-stanje/oglas/197918400",
+  "price": "70 EUR",
+  "price_eur": 70.0,
+  "median_eur": 130,
+  "discount_pct": 46,
+  "sell_eur": 90,
+  "profit_eur": 40,
+  "battery": null,
+  "sample": 8,
+  "quick_profit_din": 1800,
+  "haggle_eur": 60,
+  "msg_id": 215
  }
 ]
