@@ -2020,5 +2020,23 @@
   "quick_profit_din": 33600,
   "haggle_eur": null,
   "msg_id": 176
+ },
+ {
+  "time": "2026-12-21T01:43:06+00:00",
+  "id": "198315166",
+  "model": "Xbox Series S",
+  "title": "Xbox Series S 512GB + Pulse Red kontroler",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/xbox/xbox-series-s-512gb-pulse-red-kontroler/oglas/198315166",
+  "price": "410 EUR",
+  "price_eur": 410.0,
+  "median_eur": 512,
+  "discount_pct": 20,
+  "sell_eur": 427,
+  "profit_eur": 27,
+  "battery": null,
+  "sample": 33,
+  "quick_profit_din": 1400,
+  "haggle_eur": 395,
+  "msg_id": 177
  }
 ]
