@@ -2686,5 +2686,23 @@
   "quick_profit_din": 24600,
   "haggle_eur": null,
   "msg_id": 213
+ },
+ {
+  "time": "2026-12-21T18:13:23+00:00",
+  "id": "198329807",
+  "model": "iPhone 15 Pro 128GB",
+  "title": "iPhone 15 Pro 128gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-15-pro-128gb/oglas/198329807",
+  "price": "350 EUR",
+  "price_eur": 350.0,
+  "median_eur": 490,
+  "discount_pct": 29,
+  "sell_eur": 433,
+  "profit_eur": 71,
+  "battery": 85,
+  "sample": 65,
+  "quick_profit_din": 9100,
+  "haggle_eur": null,
+  "msg_id": 214
  }
 ]
