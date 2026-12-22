@@ -3532,5 +3532,23 @@
   "quick_profit_din": 6100,
   "haggle_eur": null,
   "msg_id": 319
+ },
+ {
+  "time": "2026-12-22T20:23:40+00:00",
+  "id": "183502448",
+  "model": "DualSense",
+  "title": "Sony PS5 DualSense Džojstik",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation-delovi-i-oprema/sony-ps5-dualsense-dzojstik/oglas/183502448",
+  "price": "4.500 RSD",
+  "price_eur": 38.46,
+  "median_eur": 69,
+  "discount_pct": 44,
+  "sell_eur": 61,
+  "profit_eur": 17,
+  "battery": null,
+  "sample": 80,
+  "quick_profit_din": 2000,
+  "haggle_eur": null,
+  "msg_id": 320
  }
 ]
