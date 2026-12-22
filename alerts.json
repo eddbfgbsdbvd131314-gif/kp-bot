@@ -3478,5 +3478,23 @@
   "quick_profit_din": 9900,
   "haggle_eur": null,
   "msg_id": 314
+ },
+ {
+  "time": "2026-12-22T18:53:19+00:00",
+  "id": "197072700",
+  "model": "Apple Watch Series 12 46mm",
+  "title": "Apple Watch 12 46mm 36 meseci garancija Yettel",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-12-46mm-36-meseci-garancija-yettel/oglas/197072700",
+  "price": "449 EUR",
+  "price_eur": 449.0,
+  "median_eur": 752,
+  "discount_pct": 40,
+  "sell_eur": 475,
+  "profit_eur": 207,
+  "battery": null,
+  "sample": 29,
+  "quick_profit_din": 2500,
+  "haggle_eur": 445,
+  "msg_id": 317
  }
 ]
