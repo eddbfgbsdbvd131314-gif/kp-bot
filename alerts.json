@@ -3442,5 +3442,41 @@
   "quick_profit_din": 3300,
   "haggle_eur": null,
   "msg_id": 308
+ },
+ {
+  "time": "2026-12-22T18:04:25+00:00",
+  "id": "198352838",
+  "model": "iPhone 17 Pro Max 512GB",
+  "title": "Apple Iphone 17 Pro Max 512gb bh 94% sim free",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-17-pro-max-512gb-bh-94-sim-free/oglas/198352838",
+  "price": "800 EUR",
+  "price_eur": 800.0,
+  "median_eur": 1074,
+  "discount_pct": 26,
+  "sell_eur": 950,
+  "profit_eur": 128,
+  "battery": 94,
+  "sample": 20,
+  "quick_profit_din": 17000,
+  "haggle_eur": null,
+  "msg_id": 313
+ },
+ {
+  "time": "2026-12-22T18:05:40+00:00",
+  "id": "198352141",
+  "model": "Switch 2",
+  "title": "Nintendo swich 2",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/nintendo/nintendo-swich-2/oglas/198352141",
+  "price": "45.000 RSD",
+  "price_eur": 384.62,
+  "median_eur": 520,
+  "discount_pct": 26,
+  "sell_eur": 475,
+  "profit_eur": 62,
+  "battery": null,
+  "sample": 22,
+  "quick_profit_din": 9900,
+  "haggle_eur": null,
+  "msg_id": 314
  }
 ]
