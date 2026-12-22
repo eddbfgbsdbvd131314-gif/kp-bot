@@ -3244,5 +3244,23 @@
   "quick_profit_din": 2900,
   "haggle_eur": 95,
   "msg_id": 285
+ },
+ {
+  "time": "2026-12-22T13:17:50+00:00",
+  "id": "198344858",
+  "model": "iPhone 13 Pro 128GB",
+  "title": "iPhone 13 Pro 128GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-128gb/oglas/198344858",
+  "price": "220 EUR",
+  "price_eur": 220.0,
+  "median_eur": 370,
+  "discount_pct": 41,
+  "sell_eur": 276,
+  "profit_eur": 100,
+  "battery": null,
+  "sample": 70,
+  "quick_profit_din": 5900,
+  "haggle_eur": null,
+  "msg_id": 291
  }
 ]
