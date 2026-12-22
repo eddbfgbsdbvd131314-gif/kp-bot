@@ -3496,5 +3496,41 @@
   "quick_profit_din": 2500,
   "haggle_eur": 445,
   "msg_id": 317
+ },
+ {
+  "time": "2026-12-22T19:39:03+00:00",
+  "id": "197945933",
+  "model": "iPhone 13 Pro 256GB",
+  "title": "Iphone 13 Pro 256GB 75%",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-256gb-75/oglas/197945933",
+  "price": "250 EUR",
+  "price_eur": 250.0,
+  "median_eur": 340,
+  "discount_pct": 26,
+  "sell_eur": 264,
+  "profit_eur": 40,
+  "battery": 75,
+  "sample": 23,
+  "quick_profit_din": 1100,
+  "haggle_eur": 230,
+  "msg_id": 318
+ },
+ {
+  "time": "2026-12-22T19:39:07+00:00",
+  "id": "198354264",
+  "model": "iPhone 14 Pro 128GB",
+  "title": "iPhone 14 Pro 128gb/ Bat 100%",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-128gb-bat-100/oglas/198354264",
+  "price": "275 EUR",
+  "price_eur": 275.0,
+  "median_eur": 399,
+  "discount_pct": 31,
+  "sell_eur": 332,
+  "profit_eur": 68,
+  "battery": 100,
+  "sample": 79,
+  "quick_profit_din": 6100,
+  "haggle_eur": null,
+  "msg_id": 319
  }
 ]
