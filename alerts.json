@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-19T11:50:17+00:00",
-  "id": "198263301",
-  "model": "Apple Watch Series 12 42mm",
-  "title": "Apple Watch S12 Gps 42Mm M/L With Light Gold Sand Sport Band",
-  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-s12-gps-42mm-m-l-with-light-gold-sand-sport-band/oglas/198263301",
-  "price": "425 EUR",
-  "price_eur": 425.0,
-  "median_eur": 530,
-  "discount_pct": 20,
-  "sell_eur": 420,
-  "profit_eur": 28,
-  "battery": null,
-  "sample": 7,
-  "quick_profit_din": -1200,
-  "haggle_eur": 385,
-  "msg_id": 63
- },
- {
   "time": "2026-12-19T13:00:03+00:00",
   "id": "194796188",
   "model": "iPhone 13 128GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 7200,
   "haggle_eur": null,
   "msg_id": 377
+ },
+ {
+  "time": "2026-12-23T15:51:29+00:00",
+  "id": "198392085",
+  "model": "PS5 Fat Disk",
+  "title": "soni ps5 6 igrica svi kablovi fat",
+  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/soni-ps5-6-igrica-svi-kablovi-fat/oglas/198392085",
+  "price": "500 EUR",
+  "price_eur": 500.0,
+  "median_eur": 750,
+  "discount_pct": 33,
+  "sell_eur": 641,
+  "profit_eur": 150,
+  "battery": null,
+  "sample": 76,
+  "quick_profit_din": 15900,
+  "haggle_eur": null,
+  "msg_id": 378
  }
 ]
