@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-19T13:00:03+00:00",
-  "id": "194796188",
-  "model": "iPhone 13 128GB",
-  "title": "Apple Iphone 13 128GB",
-  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-13-128gb/oglas/194796188",
-  "price": "149 EUR",
-  "price_eur": 149.0,
-  "median_eur": 230,
-  "discount_pct": 35,
-  "sell_eur": 190,
-  "profit_eur": 47,
-  "battery": 85,
-  "sample": 80,
-  "quick_profit_din": 4200,
-  "haggle_eur": null,
-  "msg_id": 66
- },
- {
   "time": "2026-12-19T13:00:07+00:00",
   "id": "198264640",
   "model": "iPhone 14 Pro 128GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 15900,
   "haggle_eur": null,
   "msg_id": 378
+ },
+ {
+  "time": "2026-12-23T16:32:31+00:00",
+  "id": "198393401",
+  "model": "iPhone 14 Pro Max 128GB",
+  "title": "iPhone 14 Pro Max Space Black 128GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-max-space-black-128gb/oglas/198393401",
+  "price": "270 EUR",
+  "price_eur": 270.0,
+  "median_eur": 430,
+  "discount_pct": 37,
+  "sell_eur": 340,
+  "profit_eur": 102,
+  "battery": 76,
+  "sample": 79,
+  "quick_profit_din": 7600,
+  "haggle_eur": null,
+  "msg_id": 379
  }
 ]
