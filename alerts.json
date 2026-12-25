@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-24T05:55:38+00:00",
-  "id": "197617660",
-  "model": "iPhone 16 128GB · новый",
-  "title": "Iphone 16 Teal 128gb Nov + adapter 20w",
-  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-teal-128gb-nov-adapter-20w/oglas/197617660",
-  "price": "569 EUR",
-  "price_eur": 569.0,
-  "median_eur": 699,
-  "discount_pct": 19,
-  "sell_eur": 634,
-  "profit_eur": 29,
-  "battery": 97,
-  "sample": 76,
-  "quick_profit_din": 7000,
-  "haggle_eur": null,
-  "msg_id": 460
- },
- {
   "time": "2026-12-24T05:56:43+00:00",
   "id": "179114664",
   "model": "PS4 Pro",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 1300,
   "haggle_eur": 215,
   "msg_id": 702
+ },
+ {
+  "time": "2026-12-25T20:50:51+00:00",
+  "id": "198243828",
+  "model": "iPhone 13 Pro 128GB",
+  "title": "Iphone 13 Pro -128GB- Perfektan",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-128gb-perfektan/oglas/198243828",
+  "price": "230 EUR",
+  "price_eur": 230.0,
+  "median_eur": 334,
+  "discount_pct": 31,
+  "sell_eur": 246,
+  "profit_eur": 57,
+  "battery": 78,
+  "sample": 79,
+  "quick_profit_din": 1300,
+  "haggle_eur": 215,
+  "msg_id": 703
  }
 ]
