@@ -44,6 +44,72 @@ def full_description(data, ad_id: str) -> str:
     return re.sub(r"<[^>]+>|&nbsp;", " ", best).strip()
 
 
+# Снимок страницы для Claude (репозиторий публичный: без телефонов, имён, адресов, фото)
+_PRIVATE = re.compile(r"phone|tel(?!evision)|mail|addr|adres|\bip\b|token|avatar|photo|image|img|"
+                      r"lat|lng|lon\b|street|ulica|name|contact|kontakt|secret|hash", re.I)
+_TITLE_KEYS = ("name", "title", "adName")
+_PUBLIC = re.compile(r"location|city|grad|mesto|categor|group|condition|currency|status", re.I)
+
+
+def _scalars(node: dict, keep_title: bool) -> dict:
+    out = {}
+    for k, v in node.items():
+        if isinstance(v, bool) or isinstance(v, (int, float)) or (isinstance(v, str) and v.strip()):
+            if _PRIVATE.search(k) and not _PUBLIC.search(k) and not (keep_title and k in _TITLE_KEYS):
+                continue
+            out[k] = v[:300] if isinstance(v, str) else v
+    return out
+
+
+def page_snapshot(data, ad_id: str) -> dict:
+    """Поля объявления и продавца со страницы (город, доставка, просмотры, отзывы, дата регистрации)."""
+    ad, nested, users = {}, {}, []
+    user_id = None
+
+    def find_ad(node):
+        nonlocal ad, nested, user_id
+        if isinstance(node, dict):
+            if str(node.get("id") or node.get("adId") or node.get("ad_id") or "") == ad_id:
+                cand = _scalars(node, keep_title=True)
+                if len(cand) > len(ad):
+                    ad = cand
+                    nested = {k: _scalars(v, bool(_PUBLIC.search(k))) for k, v in node.items() if isinstance(v, dict)}
+                    nested = {k: v for k, v in nested.items() if v}
+                    user_id = _first_val(node, "userId", "user_id", "ownerId")
+            for v in node.values():
+                find_ad(v)
+        elif isinstance(node, list):
+            for v in node:
+                find_ad(v)
+
+    def find_user(node):
+        if isinstance(node, dict):
+            if user_id is not None and str(node.get("id") or node.get("userId") or "") == str(user_id) \
+                    and str(node.get("id") or "") != ad_id:
+                u = _scalars(node, False)
+                if u and u not in users:
+                    users.append(u)
+            for v in node.values():
+                find_user(v)
+        elif isinstance(node, list):
+            for v in node:
+                find_user(v)
+
+    find_ad(data)
+    if user_id is not None:
+        find_user(data)
+    for k in [k for k in ad if "desc" in k.lower()]:
+        del ad[k]  # полное описание хранится отдельно
+    return {"ad": ad, "ad_parts": nested, "seller": users[:3]}
+
+
+def _first_val(d: dict, *keys):
+    for k in keys:
+        if d.get(k) not in (None, ""):
+            return d[k]
+    return None
+
+
 def quick_sale(prices: list[float]) -> float:
     """Цена быстрой продажи: середина нижней половины цен минус 5% на торг."""
     q3 = statistics.quantiles(prices, n=4)[2]

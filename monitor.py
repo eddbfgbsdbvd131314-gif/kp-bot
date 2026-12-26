@@ -27,6 +27,7 @@ ALERTS_KEEP = 200
 STATUS_FILE = Path(__file__).with_name("status.json")  # здоровье бота
 NEW_IDS_FILE = Path(__file__).with_name("new_ids.txt")  # находки этого запуска (в git не попадает)
 VERDICTS_DIR = Path(__file__).with_name("verdicts")
+PAGES_DIR = Path(__file__).with_name("pages")  # снимки страниц находок для проверки Claude
 FAILS_BEFORE_WARNING = 3  # столько пустых запусков подряд считаем поломкой
 
 
@@ -284,19 +285,51 @@ def save_verdict(ad_id: str, kind: str, reason: str, by: str) -> None:
 
 def instant_check(ad: dict, al: dict, others: list[float], fam: dict) -> str | None:
     """Открывает само объявление и сразу отсекает явно невыгодное. Причина или None."""
-    text = ad["description"]
+    text, data, error = ad["description"], None, ""
     try:
-        full = precheck.full_description(extract_next_data(http_get(ad["url"])), ad["id"])
+        data = extract_next_data(http_get(ad["url"]))
+        full = precheck.full_description(data, ad["id"])
         print(f"Описание {ad['id']}: {len(full)} знаков")
         text = full if len(full) > len(text) else text
     except Exception as e:  # не открылось — решаем по короткому описанию, остальное проверит Claude
+        error = str(e)[:200]
         print(f"Объявление {ad['id']} не открылось: {e}", file=sys.stderr)
     time.sleep(config.REQUEST_PAUSE)
+    try:
+        save_page(ad, text, data, error, others)
+    except Exception as e:  # снимок не важнее самой находки
+        print(f"Снимок {ad['id']} не сохранён: {e}", file=sys.stderr)
     if fam.get("battery"):
         al["battery"] = al["battery"] or battery_health(f"{ad['title']} {text}")
     res = precheck.check(ad["title"], text, ad["price_eur"], others, al["battery"])
     al["quick_profit_din"], al["sell_eur"], al["haggle_eur"] = res["din"], res["sell"], res["haggle"]
     return res["skip"]
+
+
+def save_page(ad: dict, text: str, data, error: str, others: list[float]) -> None:
+    """Сохраняет то, что бот увидел на странице, чтобы Claude не открывал KP сам."""
+    PAGES_DIR.mkdir(exist_ok=True)
+    snap = precheck.page_snapshot(data, ad["id"]) if data else {}
+    (PAGES_DIR / f"{ad['id']}.json").write_text(json.dumps({
+        "id": ad["id"], "url": ad["url"], "title": ad["title"], "price": ad["price_text"],
+        "fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "opened": data is not None, "error": error,
+        "description": text[:6000], **snap,
+        "market_prices_eur": sorted(round(p) for p in others),  # цены той же модели на KP из истории бота
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def prune_pages() -> None:
+    """Держит снимки только для находок, которые ещё есть в alerts.json."""
+    if not PAGES_DIR.exists():
+        return
+    try:
+        keep = {str(a["id"]) for a in json.loads(ALERTS_FILE.read_text(encoding="utf-8"))}
+    except (FileNotFoundError, ValueError):
+        return
+    for f in PAGES_DIR.glob("*.json"):
+        if f.stem not in keep:
+            f.unlink()
 
 
 def update_status(total_found: int, blocked: str) -> None:
@@ -411,6 +444,7 @@ def main() -> int:
 
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")))
     save_alerts(alerts)
+    prune_pages()
     print(f"Уведомлений: {len(alerts)}")
     NEW_IDS_FILE.write_text(" ".join(for_claude))
     update_status(total_found, blocked)
