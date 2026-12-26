@@ -51,13 +51,21 @@ _TITLE_KEYS = ("name", "title", "adName")
 _PUBLIC = re.compile(r"location|city|grad|mesto|categor|group|condition|currency|status", re.I)
 
 
+_PHONE = re.compile(r"(?<![\w.])\+?\d[\d ()/.-]{7,}\d")
+
+
+def hide_phones(text: str) -> str:
+    """Номера телефонов из свободного текста (описание, «о себе») в публичный репозиторий не пишем."""
+    return _PHONE.sub(lambda m: m.group(0) if re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}\.?", m.group(0)) else "[номер скрыт]", text)
+
+
 def _scalars(node: dict, keep_title: bool) -> dict:
     out = {}
     for k, v in node.items():
         if isinstance(v, bool) or isinstance(v, (int, float)) or (isinstance(v, str) and v.strip()):
             if _PRIVATE.search(k) and not _PUBLIC.search(k) and not (keep_title and k in _TITLE_KEYS):
                 continue
-            out[k] = v[:300] if isinstance(v, str) else v
+            out[k] = hide_phones(v[:300]) if isinstance(v, str) else v
     return out
 
 

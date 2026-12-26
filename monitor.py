@@ -314,7 +314,7 @@ def save_page(ad: dict, text: str, data, error: str, others: list[float]) -> Non
         "id": ad["id"], "url": ad["url"], "title": ad["title"], "price": ad["price_text"],
         "fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "opened": data is not None, "error": error,
-        "description": text[:6000], **snap,
+        "description": precheck.hide_phones(text[:6000]), **snap,
         "market_prices_eur": sorted(round(p) for p in others),  # цены той же модели на KP из истории бота
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
