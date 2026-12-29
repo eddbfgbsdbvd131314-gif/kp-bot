@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-27T13:15:28+00:00",
-  "id": "198475693",
-  "model": "PS5 Fat Digital",
-  "title": "PS5 Digital Edition",
-  "url": "https://www.kupujemprodajem.com/konzole-i-igrice/sony-playstation/ps5-digital-edition/oglas/198475693",
-  "price": "400 EUR",
-  "price_eur": 400.0,
-  "median_eur": 740,
-  "discount_pct": 46,
-  "sell_eur": 636,
-  "profit_eur": 248,
-  "battery": null,
-  "sample": 28,
-  "quick_profit_din": 27000,
-  "haggle_eur": null,
-  "msg_id": 967
- },
- {
   "time": "2026-12-27T13:15:31+00:00",
   "id": "198474690",
   "model": "PS4 Slim",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 3300,
   "haggle_eur": null,
   "msg_id": 1196
+ },
+ {
+  "time": "2026-12-29T10:18:11+00:00",
+  "id": "198269879",
+  "model": "iPhone 13 Pro 128GB",
+  "title": "IPhone 13 Pro 128 GB",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-13-pro-128-gb/oglas/198269879",
+  "price": "22.500 RSD",
+  "price_eur": 192.31,
+  "median_eur": 299,
+  "discount_pct": 36,
+  "sell_eur": 238,
+  "profit_eur": 64,
+  "battery": null,
+  "sample": 79,
+  "quick_profit_din": 4700,
+  "haggle_eur": null,
+  "msg_id": 1197
  }
 ]
