@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-27T21:17:00+00:00",
-  "id": "198486258",
-  "model": "iPhone 15 128GB",
-  "title": "Iphone 15 128gb",
-  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-15-128gb/oglas/198486258",
-  "price": "290 EUR",
-  "price_eur": 290.0,
-  "median_eur": 380,
-  "discount_pct": 24,
-  "sell_eur": 312,
-  "profit_eur": 34,
-  "battery": 79,
-  "sample": 79,
-  "quick_profit_din": 2000,
-  "haggle_eur": 280,
-  "msg_id": 1028
- },
- {
   "time": "2026-12-27T21:17:04+00:00",
   "id": "198056655",
   "model": "iPhone 15 128GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 5000,
   "haggle_eur": null,
   "msg_id": 1259
+ },
+ {
+  "time": "2026-12-30T01:36:26+00:00",
+  "id": "197270709",
+  "model": "iPhone 16 128GB",
+  "title": "iPhone 16 128gb BH92%",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-128gb-bh92/oglas/197270709",
+  "price": "399 EUR",
+  "price_eur": 399.0,
+  "median_eur": 508,
+  "discount_pct": 21,
+  "sell_eur": 446,
+  "profit_eur": 35,
+  "battery": 92,
+  "sample": 80,
+  "quick_profit_din": 5000,
+  "haggle_eur": null,
+  "msg_id": 1260
  }
 ]
