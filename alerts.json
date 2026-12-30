@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-27T22:16:55+00:00",
-  "id": "198487857",
-  "model": "MacBook Pro M5 Pro 16\" 1TB",
-  "title": "MacBook Pro 16 inca M5 Pro, 24GB, 1TB, Baterija 100%",
-  "url": "https://www.kupujemprodajem.com/kompjuteri-laptop-i-tablet/laptopovi-apple/macbook-pro-16-inca-m5-pro-24gb-1tb-baterija-100/oglas/198487857",
-  "price": "2.690 EUR",
-  "price_eur": 2690.0,
-  "median_eur": 3562,
-  "discount_pct": 24,
-  "sell_eur": 2864,
-  "profit_eur": 394,
-  "battery": null,
-  "sample": 16,
-  "quick_profit_din": 19800,
-  "haggle_eur": null,
-  "msg_id": 1038
- },
- {
   "time": "2026-12-27T22:17:37+00:00",
   "id": "198487309",
   "model": "PS4",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": -800,
   "haggle_eur": null,
   "msg_id": 1269
+ },
+ {
+  "time": "2026-12-30T07:46:39+00:00",
+  "id": "197270709",
+  "model": "iPhone 16 128GB",
+  "title": "iPhone 16 128gb BH92%",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-128gb-bh92/oglas/197270709",
+  "price": "399 EUR",
+  "price_eur": 399.0,
+  "median_eur": 508,
+  "discount_pct": 21,
+  "sell_eur": 446,
+  "profit_eur": 35,
+  "battery": 92,
+  "sample": 80,
+  "quick_profit_din": 5000,
+  "haggle_eur": null,
+  "msg_id": 1275
  }
 ]
