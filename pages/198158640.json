@@ -3,7 +3,7 @@
  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-128gb-bh92/oglas/198158640",
  "title": "Iphone 14 Pro 128gb bh92%",
  "price": "280 EUR",
- "fetched": "2026-12-30T15:37:54+00:00",
+ "fetched": "2026-12-30T16:26:20+00:00",
  "opened": true,
  "error": "",
  "description": "?Iphone 14 Pro 128gb  CENA: 280e\n ?DOSTUPNO?\n\n? FaceID \n? Batery health 92%\n\nTelefon je potpuno ispravan, u okej stanju sem zadnjeg stakla koje je osteceno. Na telefonu je menjan ekran i stavljen je original. \n\nUz telefon dolaze originalna kutija( ukoliko se nalazi na slici)  i kablic. \nBrzi adapter se doplacuje 20e. \n\nLično preuzimanje u Beogradu, Kornelija Stankovica 9, Vracar ili slanje  postexpressom. \n\nMoguća zamena samo za iPhone telefon. \n\nZa vise informacija pozovite:",
@@ -98,7 +98,7 @@
    "reviewsPositive": "576",
    "reviewsNegative": "0",
    "isReviewShown": true,
-   "isOnline": true,
+   "isOnline": false,
    "isShowOnline": false,
    "isShowAdsLink": true,
    "userId": 1010238,
@@ -118,7 +118,7 @@
    "reviewsPositive": "576",
    "reviewsNegative": "0",
    "isReviewShown": true,
-   "isOnline": true,
+   "isOnline": false,
    "isShowOnline": false,
    "isShowAdsLink": true,
    "userId": 1010238,
@@ -133,7 +133,6 @@
  ],
  "market_prices_eur": [
   215,
-  250,
   270,
   275,
   280,
@@ -182,7 +181,6 @@
   399,
   399,
   399,
-  399,
   400,
   400,
   400,
@@ -203,6 +201,7 @@
   450,
   450,
   450,
+  450,
   470,
   470,
   470,
@@ -211,6 +210,7 @@
   470,
   470,
   470,
-  470
+  470,
+  480
  ]
 }
