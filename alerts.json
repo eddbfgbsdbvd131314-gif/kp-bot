@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-27T21:48:05+00:00",
-  "id": "197666363",
-  "model": "Dyson Airwrap",
-  "title": "Dyson Airwrap Origin HS02 silver/copper",
-  "url": "https://www.kupujemprodajem.com/nega-i-licna-higijena/fenovi-prese-i-stajleri/dyson-airwrap-origin-hs02-silver-copper/oglas/197666363",
-  "price": "320 EUR",
-  "price_eur": 320.0,
-  "median_eur": 505,
-  "discount_pct": 37,
-  "sell_eur": 414,
-  "profit_eur": 117,
-  "battery": null,
-  "sample": 79,
-  "quick_profit_din": 10400,
-  "haggle_eur": null,
-  "msg_id": 1034
- },
- {
   "time": "2026-12-27T22:16:34+00:00",
   "id": "198069572",
   "model": "iPhone 13 Pro Max 128GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 5000,
   "haggle_eur": null,
   "msg_id": 1265
+ },
+ {
+  "time": "2026-12-30T05:44:30+00:00",
+  "id": "197270709",
+  "model": "iPhone 16 128GB",
+  "title": "iPhone 16 128gb BH92%",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-16-128gb-bh92/oglas/197270709",
+  "price": "399 EUR",
+  "price_eur": 399.0,
+  "median_eur": 508,
+  "discount_pct": 21,
+  "sell_eur": 446,
+  "profit_eur": 35,
+  "battery": 92,
+  "sample": 80,
+  "quick_profit_din": 5000,
+  "haggle_eur": null,
+  "msg_id": 1266
  }
 ]
