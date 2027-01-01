@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-31T10:13:04+00:00",
-  "id": "194227658",
-  "model": "iPhone 15 Pro 128GB",
-  "title": "Apple iPhone 15 Pro 128gb Blue Titanium / Plavi",
-  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-15-pro-128gb-blue-titanium-plavi/oglas/194227658",
-  "price": "350 EUR",
-  "price_eur": 350.0,
-  "median_eur": 480,
-  "discount_pct": 27,
-  "sell_eur": 418,
-  "profit_eur": 62,
-  "battery": null,
-  "sample": 80,
-  "quick_profit_din": 7400,
-  "haggle_eur": null,
-  "msg_id": 1461
- },
- {
   "time": "2026-12-31T10:13:39+00:00",
   "id": "197776772",
   "model": "Apple Watch Ultra 4 49mm · новый",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 3000,
   "haggle_eur": null,
   "msg_id": 1671
+ },
+ {
+  "time": "2027-01-01T16:50:56+00:00",
+  "id": "198646867",
+  "model": "Apple Watch Series 12 46mm",
+  "title": "Apple Watch Series 12 46mm/Garancija 2 Godine/Novooo",
+  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-series-12-46mm-garancija-2-godine-novooo/oglas/198646867",
+  "price": "500 EUR",
+  "price_eur": 500.0,
+  "median_eur": 643,
+  "discount_pct": 22,
+  "sell_eur": 484,
+  "profit_eur": 52,
+  "battery": null,
+  "sample": 79,
+  "quick_profit_din": -2400,
+  "haggle_eur": 450,
+  "msg_id": 1672
  }
 ]
