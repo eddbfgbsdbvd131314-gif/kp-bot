@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-31T12:22:15+00:00",
-  "id": "194227658",
-  "model": "iPhone 15 Pro 128GB",
-  "title": "Apple iPhone 15 Pro 128gb Blue Titanium / Plavi",
-  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-15-pro-128gb-blue-titanium-plavi/oglas/194227658",
-  "price": "350 EUR",
-  "price_eur": 350.0,
-  "median_eur": 480,
-  "discount_pct": 27,
-  "sell_eur": 418,
-  "profit_eur": 62,
-  "battery": null,
-  "sample": 80,
-  "quick_profit_din": 7400,
-  "haggle_eur": null,
-  "msg_id": 1475
- },
- {
   "time": "2026-12-31T12:22:18+00:00",
   "id": "196824460",
   "model": "iPhone 16 128GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 11200,
   "haggle_eur": null,
   "msg_id": 1696
+ },
+ {
+  "time": "2027-01-02T10:01:11+00:00",
+  "id": "198662126",
+  "model": "iPhone 14 Pro Max 256GB",
+  "title": "iPhone 14 Pro Max 256 GB – Deep Purple",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/iphone-14-pro-max-256-gb-deep-purple/oglas/198662126",
+  "price": "300 EUR",
+  "price_eur": 300.0,
+  "median_eur": 420,
+  "discount_pct": 29,
+  "sell_eur": 341,
+  "profit_eur": 60,
+  "battery": 77,
+  "sample": 79,
+  "quick_profit_din": 4200,
+  "haggle_eur": null,
+  "msg_id": 1697
  }
 ]
