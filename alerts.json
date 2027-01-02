@@ -1,23 +1,5 @@
 [
  {
-  "time": "2026-12-31T12:23:08+00:00",
-  "id": "198184896",
-  "model": "Apple Watch Series 12 42mm",
-  "title": "Apple Watch Series 12 42mm S12 2 godine garancije",
-  "url": "https://www.kupujemprodajem.com/rucni-i-dzepni-satovi/rucni-satovi-smartwatch/apple-watch-series-12-42mm-s12-2-godine-garancije/oglas/198184896",
-  "price": "380 EUR",
-  "price_eur": 380.0,
-  "median_eur": 530,
-  "discount_pct": 28,
-  "sell_eur": 413,
-  "profit_eur": 76,
-  "battery": null,
-  "sample": 64,
-  "quick_profit_din": 3300,
-  "haggle_eur": null,
-  "msg_id": 1478
- },
- {
   "time": "2026-12-31T13:27:55+00:00",
   "id": "197315847",
   "model": "iPhone 14 Pro Max 256GB",
@@ -3598,5 +3580,23 @@
   "quick_profit_din": 2500,
   "haggle_eur": 395,
   "msg_id": 1699
+ },
+ {
+  "time": "2027-01-02T11:37:59+00:00",
+  "id": "198664745",
+  "model": "iPhone 13 Pro Max 128GB",
+  "title": "Apple iphone 13 pro max 128gb",
+  "url": "https://www.kupujemprodajem.com/mobilni-telefoni/apple-iphone/apple-iphone-13-pro-max-128gb/oglas/198664745",
+  "price": "250 EUR",
+  "price_eur": 250.0,
+  "median_eur": 330,
+  "discount_pct": 24,
+  "sell_eur": 265,
+  "profit_eur": 31,
+  "battery": 73,
+  "sample": 79,
+  "quick_profit_din": 1200,
+  "haggle_eur": 235,
+  "msg_id": 1700
  }
 ]
